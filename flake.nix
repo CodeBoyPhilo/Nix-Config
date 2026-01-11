@@ -17,6 +17,7 @@
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-latest.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nix-darwin.url = "github:LnL7/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -105,17 +106,32 @@
       self,
       nix-darwin,
       nixpkgs,
+      nixpkgs-latest,
       nix-homebrew,
       ...
     }@inputs:
     let
       inherit (self) outputs;
       stateVersion = "25.05";
+
+      mkLatestOverlay =
+        system:
+        let
+          pkgs-latest = import nixpkgs-latest {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        in
+        final: prev: {
+          opencode = pkgs-latest.opencode;
+        };
+
       helper = import ./lib {
         inherit
           inputs
           outputs
           stateVersion
+          mkLatestOverlay
           ;
       };
 

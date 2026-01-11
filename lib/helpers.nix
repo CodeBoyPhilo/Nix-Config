@@ -2,6 +2,7 @@
   inputs,
   outputs,
   stateVersion,
+  mkLatestOverlay,
   ...
 }:
 {
@@ -29,9 +30,18 @@
         self = nixvimConfig;
       };
 
+      pkgs-latest = import inputs.nixpkgs-latest {
+        system = platform;
+        config.allowUnfree = true;
+      };
+
     in
     inputs.home-manager.lib.homeManagerConfiguration {
-      pkgs = inputs.nixpkgs.legacyPackages.${platform};
+      pkgs = import inputs.nixpkgs {
+        system = platform;
+        config.allowUnfree = true;
+        overlays = [ (mkLatestOverlay platform) ];
+      };
       extraSpecialArgs = {
         inherit
           inputs
@@ -43,6 +53,7 @@
           isDarwin
           isVM
           isNixOS
+          pkgs-latest
           ;
         my-nixvim-config = nixvimConfig;
         inherit nixvimSpecialArgs;
@@ -58,6 +69,10 @@
     }:
     let
       isVM = false;
+      pkgs-latest = import inputs.nixpkgs-latest {
+        system = platform;
+        config.allowUnfree = true;
+      };
     in
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
@@ -69,9 +84,16 @@
           username
           stateVersion
           isVM
+          pkgs-latest
           ;
       };
-      modules = [ ../nixos ];
+      modules = [
+        {
+          nixpkgs.config.allowUnfree = true;
+          nixpkgs.overlays = [ (mkLatestOverlay platform) ];
+        }
+        ../nixos
+      ];
     };
 
   mkDarwin =
@@ -82,6 +104,10 @@
     }:
     let
       isVM = false;
+      pkgs-latest = import inputs.nixpkgs-latest {
+        system = platform;
+        config.allowUnfree = true;
+      };
     in
     inputs.nix-darwin.lib.darwinSystem {
       specialArgs = {
@@ -92,9 +118,16 @@
           platform
           username
           isVM
+          pkgs-latest
           ;
       };
-      modules = [ ../nix-darwin ];
+      modules = [
+        {
+          nixpkgs.config.allowUnfree = true;
+          nixpkgs.overlays = [ (mkLatestOverlay platform) ];
+        }
+        ../nix-darwin
+      ];
     };
 
   forAllSystems = inputs.nixpkgs.lib.genAttrs [
