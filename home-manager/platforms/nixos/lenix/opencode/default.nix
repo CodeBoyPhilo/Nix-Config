@@ -4,9 +4,9 @@
     enable = true;
     settings = {
       permission = {
+        "*" = "allow";
         bash = "ask";
         edit = "ask";
-        webfetch = "ask";
       };
       theme = "catppuccin";
     };
