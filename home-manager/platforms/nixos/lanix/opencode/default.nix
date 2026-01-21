@@ -5,10 +5,17 @@
     settings = {
       permission = {
         "*" = "allow";
-        bash = "ask";
+        bash = "allow";
         edit = "ask";
       };
       theme = "catppuccin";
+      mcp = {
+        context7 = {
+          type = "remote";
+          url = "https://mcp.context7.com/mcp";
+        };
+      };
+
     };
   };
 }
