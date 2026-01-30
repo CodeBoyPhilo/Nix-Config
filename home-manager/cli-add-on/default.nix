@@ -14,5 +14,6 @@ _: {
     ./silicon
     ./sops
     ./zellij
+		./llama-cpp
   ];
 }
