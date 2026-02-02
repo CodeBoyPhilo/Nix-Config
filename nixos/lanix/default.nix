@@ -58,8 +58,6 @@
 		nvd
     cudaPackages.cudatoolkit
 		nvtopPackages.nvidia
-		python312
-		python312Packages.huggingface-hub
   ];
 
   programs.zsh.enable = true;
