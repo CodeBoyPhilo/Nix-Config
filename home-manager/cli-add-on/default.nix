@@ -15,5 +15,6 @@ _: {
     ./sops
     ./zellij
 		./llama-cpp
+		./julia
   ];
 }
