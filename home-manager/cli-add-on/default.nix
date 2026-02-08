@@ -17,5 +17,6 @@ _: {
 		./llama-cpp
 		./julia
 		./python
+		./popper
   ];
 }
