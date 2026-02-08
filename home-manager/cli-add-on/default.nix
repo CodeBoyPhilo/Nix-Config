@@ -16,5 +16,6 @@ _: {
     ./zellij
 		./llama-cpp
 		./julia
+		./python
   ];
 }

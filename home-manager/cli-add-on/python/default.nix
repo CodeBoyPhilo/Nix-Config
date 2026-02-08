@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
+  home.packages = with pkgs; [
     (python312.withPackages (
       ps: with ps; [
         pip
@@ -13,6 +13,9 @@
 				scikit-learn
 				seaborn
 				matplotlib
+				reportlab 
+				pdfplumber 
+				pypdf
       ]
     ))
   ];
