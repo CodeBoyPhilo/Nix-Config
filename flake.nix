@@ -125,6 +125,7 @@
         final: prev: {
           opencode = pkgs-latest.opencode;
 					zoom-us = pkgs-latest.zoom-us;
+					codex = pkgs-latest.codex;
         };
 
       helper = import ./lib {
