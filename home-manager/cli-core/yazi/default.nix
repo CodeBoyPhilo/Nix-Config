@@ -78,7 +78,7 @@
           0
           0
         ];
-        suppress_preload = false;
+        suppress_preload = true;
       };
       edit = [
         {
