@@ -17,6 +17,9 @@
     ".config/yazi/Catppuccin-Mocha.tmTheme" = {
       source = ./Catppuccin-Mocha.tmTheme;
     };
+    ".config/yazi/vfs.toml" = {
+      source = ./vfs.toml;
+    };
   };
 
   programs.yazi = {
@@ -140,6 +143,14 @@
             on = [ "f" ];
             run = "plugin jump-to-char";
             desc = "Jump to char";
+          }
+          {
+            on = [
+              "g"
+              "s"
+            ];
+            run = "cd sftp://gadi-dm//scratch/tu00/pw0345/";
+            desc = "Go to Gadi scratch";
           }
         ];
       };

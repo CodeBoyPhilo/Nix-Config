@@ -1,0 +1,6 @@
+[services.gadi-dm]
+type = "sftp"
+host = "gadi-dm.nci.org.au"
+user = "pw0345"
+port = 22
+key_file = "~/.ssh/id_ed25519"
