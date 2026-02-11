@@ -29,12 +29,21 @@
       fish_config theme choose "catppuccin-mocha"
 
       function fish_greeting
+      	if set -q NVIM
+      			return
+      	end
+
       	fastfetch
       	echo 
       end
 
       function clear
       	command clear
+      	
+      	if set -q NVIM
+      			return
+      	end
+
       	fish_greeting
       end
     '';
