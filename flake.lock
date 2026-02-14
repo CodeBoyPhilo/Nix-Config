@@ -993,14 +993,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1770895117,
-        "narHash": "sha256-TSoTZrfFXKnQ51YLboScrC7fq2gIpCjjUfTcy6VhoOc=",
-        "path": "/home/phil_oh/.config/nixvim",
-        "type": "path"
+        "lastModified": 1771072554,
+        "narHash": "sha256-uBWjlVWQg7tiKBUema5e32xZADTSstS+9ycuSGO0StE=",
+        "owner": "codeboyphilo",
+        "repo": "nixvim-config",
+        "rev": "fdf8e638c5b22614b381f6736960481f8f8d4a89",
+        "type": "github"
       },
       "original": {
-        "path": "/home/phil_oh/.config/nixvim",
-        "type": "path"
+        "owner": "codeboyphilo",
+        "repo": "nixvim-config",
+        "type": "github"
       }
     },
     "niri": {
