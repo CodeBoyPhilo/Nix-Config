@@ -6,6 +6,6 @@
 }:
 {
   home.packages = [
-    inputs.gittype.packages.${pkgs.system}.default
+    inputs.gittype.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
