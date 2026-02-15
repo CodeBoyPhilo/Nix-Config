@@ -6,20 +6,16 @@
 }:
 {
   imports = [
-    inputs.dankMaterialShell.homeModules.dankMaterialShell.default
-    inputs.dankMaterialShell.homeModules.dankMaterialShell.niri
+    inputs.dankMaterialShell.homeModules.dank-material-shell
   ];
-  programs.dankMaterialShell = {
+  programs.dank-material-shell = {
     enable = true;
-		systemd.enable = true;
+
+    systemd.enable = true;
+
+    # dgop isn't in nixpkgs stable; use our flake input.
+    dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
     enableSystemMonitoring = true;
-    enableClipboard = true;
-    enableBrightnessControl = true;
     enableAudioWavelength = true;
-    enableSystemSound = true;
-    niri = {
-      enableKeybinds = false; # overwrite some in niri config
-      enableSpawn = false; # use systemd
-    };
   };
 }
