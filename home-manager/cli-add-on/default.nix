@@ -18,5 +18,6 @@ _: {
 		./julia
 		./python
 		./popper
+		./node_js
   ];
 }

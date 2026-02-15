@@ -20,7 +20,8 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
-    systemd.variables = [ "--all" ];
+		systemd.enable = false;
+    # systemd.variables = [ "--all" ];
     # package = null;
     # portalPackage = null;
     settings = {
@@ -157,13 +158,13 @@ in
       xwayland = {
         force_zero_scaling = false;
       };
-      windowrulev2 = [
-        "suppressevent maximize, class:.*"
-        "nodim, class:^(firefox)"
-        # "dimaround, class:^(ghostty)"
-        # "workspace special:editor, class:^(neovide)$"
-        # "workspace special:obsidian, class:^(obsidian)$"
-        # "workspace special:btop, title:^(btop)$"
+      windowrule = [
+        "suppress_event maximize, match:class .*"
+        "no_dim on, match:class ^(firefox)"
+        # "dim_around on, match:class ^(ghostty)"
+        # "workspace special:editor, match:class ^(neovide)$"
+        # "workspace special:obsidian, match:class ^(obsidian)$"
+        # "workspace special:btop, match:title ^(btop)$"
       ];
       bind = [
         # DMS keybinds

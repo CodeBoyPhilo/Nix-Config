@@ -67,7 +67,6 @@
     };
 
     sops-nix.url = "github:Mic92/sops-nix";
-    hyprland.url = "github:hyprwm/Hyprland";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     stylix = {
       url = "github:danth/stylix";

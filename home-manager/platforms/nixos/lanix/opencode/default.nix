@@ -14,6 +14,17 @@
           type = "remote";
           url = "https://mcp.context7.com/mcp";
         };
+        morph-mcp = {
+          type = "local";
+          command = [
+            "npx"
+            "-y"
+            "@morphllm/morphmcp"
+          ];
+          environment = {
+            "MORPH_API_KEY" = "{env:MORPH_API_KEY}";
+          };
+        };
       };
 
     };

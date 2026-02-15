@@ -47,6 +47,9 @@
       "api_keys/openai_general" = {
         path = "${config.home.homeDirectory}/.config/api/openai_general.txt";
       };
+      "api_keys/morph" = {
+        path = "${config.home.homeDirectory}/.config/api/morph.txt";
+      };
     };
 
   };

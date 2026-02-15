@@ -54,13 +54,15 @@
             export AVANTE_ANTHROPIC_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_anthropic".path})
             export AVANTE_OPENAI_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_openai".path})
             export AVANTE_GEMINI_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_gemini".path})
+            export MORPH_API_KEY=$(cat ${config.sops.secrets."api_keys/morph".path})
+            export OPENAI_API_KEY=$(cat ${config.sops.secrets."api_keys/openai_general".path})
           ''
         else
           ""
       }
     '';
     shellInitLast = ''
-      fish_vi_key_bindings
+      set --global fish_key_bindings fish_vi_key_bindings
     '';
     plugins = [
       {
