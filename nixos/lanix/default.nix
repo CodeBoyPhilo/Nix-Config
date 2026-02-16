@@ -53,15 +53,16 @@
     playerctl
     gparted
     polkit_gnome
-		nh
-		nix-output-monitor
-		nvd
+    nh
+    nix-output-monitor
+    nvd
     cudaPackages.cudatoolkit
-		nvtopPackages.nvidia
+    nvtopPackages.nvidia
+    libnotify
   ];
 
   programs.zsh.enable = true;
-	programs.fish.enable = true;
+  programs.fish.enable = true;
   programs.nix-ld.enable = true;
 
 }

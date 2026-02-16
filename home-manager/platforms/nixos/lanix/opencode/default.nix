@@ -26,7 +26,13 @@
           };
         };
       };
+    };
+  };
 
+  home.file = {
+    ".config/opencode/plugins" = {
+      source = ./plugins;
+      recursive = true;
     };
   };
 }
