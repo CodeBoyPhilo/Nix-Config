@@ -20,8 +20,8 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
-		systemd.enable = false;
-    # systemd.variables = [ "--all" ];
+		# systemd.enable = false;
+    systemd.variables = [ "--all" ];
     # package = null;
     # portalPackage = null;
     settings = {
@@ -159,8 +159,12 @@ in
         force_zero_scaling = false;
       };
       windowrule = [
-        "suppress_event maximize, match:class .*"
-        "no_dim on, match:class ^(firefox)"
+        "suppressevent maximize, class:.*"
+        "nodim, class:^(firefox)"
+        "noborder, class:(neovim)"
+        "noborder, class:(nvim)"
+        # "suppress_event maximize, match:class .*"
+        # "no_dim on, match:class ^(firefox)"
         # "dim_around on, match:class ^(ghostty)"
         # "workspace special:editor, match:class ^(neovide)$"
         # "workspace special:obsidian, match:class ^(obsidian)$"

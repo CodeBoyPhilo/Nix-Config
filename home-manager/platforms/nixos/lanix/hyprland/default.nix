@@ -20,8 +20,8 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
-		systemd.enable = false;
-    # systemd.variables = [ "--all" ];
+    # systemd.enable = false;
+    systemd.variables = [ "--all" ];
     # package = null;
     # portalPackage = null;
     settings = {
@@ -47,7 +47,7 @@ in
       exec-once = [
         # "waybar"
         # "swaync"
-        "hypridle"
+        # "hypridle"
         "hyprpaper"
         # "swww-daemon"
         # "swww img /home/phil_oh/Pictures/wallpapers/A.png"
@@ -153,10 +153,14 @@ in
         force_zero_scaling = true;
       };
       windowrule = [
-        "suppress_event maximize, match:class .*"
-        "no_dim on, match:class ^(firefox)"
-        "border_size 0, match:class (neovim)"
-        "border_size 0, match:class (nvim)"
+        "suppressevent maximize, class:.*"
+        "nodim, class:^(firefox)"
+        "noborder, class:(neovim)"
+        "noborder, class:(nvim)"
+        # "suppress_event maximize, match:class .*"
+        # "no_dim on, match:class ^(firefox)"
+        # "border_size 0, match:class (neovim)"
+        # "border_size 0, match:class (nvim)"
         # "dim_around on, match:class ^(ghostty)"
         # "workspace special:editor, match:class ^(neovide)$"
         # "workspace special:obsidian, match:class ^(obsidian)$"

@@ -12,11 +12,11 @@
   services.desktopManager.plasma6.enable = true;
   programs.hyprland = {
     enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
+    # withUWSM = true;
+    # xwayland.enable = true;
   };
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
-  };
+  # xdg.portal = {
+  #   enable = true;
+  #   extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
+  # };
 }
