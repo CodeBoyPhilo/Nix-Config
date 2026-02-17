@@ -18,6 +18,7 @@
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-latest.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-zoom.url = "github:nixos/nixpkgs/d6c71932130818840fc8fe9509cf50be8c64634f";
 
     nix-darwin.url = "github:LnL7/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -100,6 +101,7 @@
       nix-darwin,
       nixpkgs,
       nixpkgs-latest,
+      nixpkgs-zoom,
       nix-homebrew,
       ...
     }@inputs:
@@ -114,10 +116,14 @@
             inherit system;
             config.allowUnfree = true;
           };
+          pkgs-zoom = import nixpkgs-zoom {
+            inherit system;
+            config.allowUnfree = true;
+          };
         in
         final: prev: {
           opencode = pkgs-latest.opencode;
-          zoom-us = pkgs-latest.zoom-us;
+          zoom-us = pkgs-zoom.zoom-us;
           codex = pkgs-latest.codex;
           yazi = pkgs-latest.yazi;
         };
