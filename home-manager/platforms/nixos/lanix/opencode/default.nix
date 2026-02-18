@@ -23,6 +23,7 @@
           ];
           environment = {
             "MORPH_API_KEY" = "{env:MORPH_API_KEY}";
+            "ENABLED_TOOLS" = "warpgrep_codebase_search";
           };
         };
       };
