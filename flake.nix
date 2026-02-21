@@ -82,6 +82,11 @@
       url = "github:AvengeMedia/dgop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    phira = {
+      url = "path:/home/phil_oh/Projects/Creations/Phira";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     dankMaterialShell = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -123,6 +128,7 @@
         in
         final: prev: {
           opencode = pkgs-latest.opencode;
+          opencode-desktop = pkgs-latest.opencode-desktop;
           zoom-us = pkgs-prev.zoom-us;
           _1password = pkgs-prev.zoom-us;
           codex = pkgs-latest.codex;

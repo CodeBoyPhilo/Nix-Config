@@ -1,5 +1,7 @@
-{ config, pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
+  imports = [ inputs.phira.homeManagerModules.default ];
+
   programs.opencode = {
     enable = true;
     settings = {
@@ -29,6 +31,23 @@
       };
     };
   };
+
+  programs.phira = {
+    enable = true;
+    agents = {
+      pseudocode = {
+        enable = true;
+        settings = {
+          color = "#b4befe";
+          mode = "primary";
+        };
+      };
+    };
+  };
+
+  home.packages = with pkgs; [
+    opencode-desktop
+  ];
 
   home.file = {
     ".config/opencode/plugins" = {
