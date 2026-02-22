@@ -612,11 +612,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771332222,
-        "narHash": "sha256-pH6KpYr0mmTyotXYDi8Xjk5FOkZ8X4+IveolosCL9LM=",
+        "lastModified": 1771932482,
+        "narHash": "sha256-gBXDxUdH4K13CGXclQO3IMsijJFkX9hhm+qKn0dKtZQ=",
         "owner": "codeboyphilo",
         "repo": "nixvim-config",
-        "rev": "a74ea7593226fd257a626c33736b57db88bb6d1b",
+        "rev": "75b8cd9ec4bcf85b1d9093762eec9a7a70c79b25",
         "type": "github"
       },
       "original": {

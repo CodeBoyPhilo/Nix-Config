@@ -16,6 +16,7 @@
 				reportlab 
 				pdfplumber 
 				pypdf
+				pyvista
       ]
     ))
   ];
