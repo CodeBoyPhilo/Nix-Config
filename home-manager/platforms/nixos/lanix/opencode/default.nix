@@ -11,7 +11,7 @@
         bash = "allow";
         edit = "ask";
       };
-      theme = "catppuccin";
+      theme = "maple";
       plugin = [
         "opencode-antigravity-auth@latest"
       ];
@@ -213,6 +213,9 @@
     ".config/opencode/plugins" = {
       source = ./plugins;
       recursive = true;
+    };
+    ".config/opencode/themes/maple.json" = {
+      source = ./maple.json;
     };
   };
 }
