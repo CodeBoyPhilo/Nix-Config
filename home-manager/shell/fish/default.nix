@@ -26,7 +26,7 @@
       c = "clear";
     };
     interactiveShellInit = ''
-      fish_config theme choose "catppuccin-mocha"
+      fish_config theme choose "maple-dark"
 
       function fish_greeting
       	if set -q NVIM

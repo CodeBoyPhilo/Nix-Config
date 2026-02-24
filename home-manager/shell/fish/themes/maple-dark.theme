@@ -1,0 +1,31 @@
+# name: 'Maple Dark'
+# url: 'https://github.com/catppuccin/fish'
+
+[dark]
+# preferred_background: 1e1e1f
+fish_color_normal cbd5e1
+fish_color_command 8fc7ff
+fish_color_param d2ccff
+fish_color_keyword a8e0ff
+fish_color_quote bdf8c7
+fish_color_redirection ffc4c4
+fish_color_end eecfa0
+fish_color_comment 666666
+fish_color_error edabab
+fish_color_gray 64748b
+fish_color_selection --background=333333
+fish_color_search_match --background=333333
+fish_color_option bdf8c7
+fish_color_operator d2ccff
+fish_color_escape 89cdca
+fish_color_autosuggestion 64748b
+fish_color_cancel edabab
+fish_color_cwd ffe8b9
+fish_color_user bafffe
+fish_color_host 8fc7ff
+fish_color_host_remote a4dfae
+fish_color_status edabab
+fish_pager_color_progress 64748b
+fish_pager_color_prefix d2ccff
+fish_pager_color_completion ebe5ff
+fish_pager_color_description 666666
