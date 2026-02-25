@@ -197,12 +197,7 @@
   };
 
   programs.phira = {
-    enable = true;
-    agents = {
-      pseudocode = {
-        enable = true;
-      };
-    };
+    enable = false;
   };
 
   home.packages = with pkgs; [

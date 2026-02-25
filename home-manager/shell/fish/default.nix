@@ -38,13 +38,17 @@
       end
 
       function clear
-      	command clear
-      	
-      	if set -q NVIM
-      			return
-      	end
+	       command clear
+	       
+	       if set -q NVIM
+	       		return
+	       end
 
-      	fish_greeting
+	       fish_greeting
+      end
+
+      function starship_transient_prompt_func
+	      starship module character
       end
     '';
     shellInit = ''

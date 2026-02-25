@@ -2,16 +2,16 @@
   "$schema": "https://opencode.ai/theme.json",
   "theme": {
     "primary": {
-      "dark": "#8fc7ff",
-      "light": "#0585a8"
+      "dark": "#6285a7",
+      "light": "#d9dfd3"
     },
     "secondary": {
       "dark": "#8dbe74",
       "light": "#85987c"
     },
     "accent": {
-      "dark": "#d2ccff",
-      "light": "#726293"
+      "dark": "#8fc7ff",
+      "light": "#0585a8"
     },
     "error": {
       "dark": "#edabab",
