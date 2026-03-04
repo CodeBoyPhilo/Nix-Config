@@ -83,7 +83,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     phira = {
-      url = "path:/home/phil_oh/Projects/Creations/Phira";
+      url = "github:phira-ai/Phira";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };

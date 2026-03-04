@@ -1007,14 +1007,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1771740137,
-        "narHash": "sha256-udrodSgD0pPWTXqbCW3x2fW+EOyOZ7PjNejhVV+oUVw=",
-        "path": "/home/phil_oh/Projects/Creations/Phira",
-        "type": "path"
+        "lastModified": 1772631248,
+        "narHash": "sha256-6ag7veG5NWOQIfrom4NhS4a3yKtUZfTMInFSP6wAWWs=",
+        "owner": "phira-ai",
+        "repo": "Phira",
+        "rev": "6732e89c288fa5d10cff742d3485f426e6b644d2",
+        "type": "github"
       },
       "original": {
-        "path": "/home/phil_oh/Projects/Creations/Phira",
-        "type": "path"
+        "owner": "phira-ai",
+        "repo": "Phira",
+        "type": "github"
       }
     },
     "quickshell": {

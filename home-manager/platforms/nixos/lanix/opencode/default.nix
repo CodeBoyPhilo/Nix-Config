@@ -6,6 +6,7 @@
     enable = true;
     settings = {
       "$schema" = "https://opencode.ai/config.json";
+      default_agent = "phira";
       permission = {
         "*" = "allow";
         bash = "allow";
@@ -197,7 +198,7 @@
   };
 
   programs.phira = {
-    enable = false;
+    enable = true;
   };
 
   home.packages = with pkgs; [

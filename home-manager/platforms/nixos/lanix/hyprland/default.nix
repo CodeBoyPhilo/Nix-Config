@@ -30,7 +30,7 @@ in
       "$fileManager" = "dolphin";
       monitor = [
         "HDMI-A-3,preferred,0x0,1"
-        "HDMI-A-4,preferred,-1620x-470,0.67,transform,1"
+        "HDMI-A-4,preferred,-1080x0,1,transform,1"
       ];
       workspace = [
         "1,monitor:HDMI-A-3"
