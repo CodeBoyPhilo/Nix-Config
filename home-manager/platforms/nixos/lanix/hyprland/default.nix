@@ -33,7 +33,7 @@ in
         "HDMI-A-4,preferred,-1080x0,1,transform,1"
       ];
       workspace = [
-        "1,monitor:HDMI-A-3"
+        "1,monitor:HDMI-A-3,layout:scrolling,layoutopt:direction:right"
         "2,monitor:HDMI-A-3"
         "3,monitor:HDMI-A-3,default:true"
         "4,monitor:HDMI-A-3"
@@ -141,6 +141,12 @@ in
       dwindle = {
         pseudotile = true;
         preserve_split = true;
+      };
+      scrolling = {
+        fullscreen_on_one_column = false;
+        column_width = 0.67;
+        follow_focus = true;
+        focus_fit_method = 0;
       };
       misc = {
         force_default_wallpaper = -1;
