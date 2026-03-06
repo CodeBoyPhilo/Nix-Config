@@ -14,5 +14,6 @@ _: {
     ./texlive
     ./typst
     ./zathura
+    ./julia
   ];
 }

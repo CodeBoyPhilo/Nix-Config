@@ -15,7 +15,7 @@ _: {
     ./sops
     ./zellij
 		./llama-cpp
-		./julia
+		# ./julia
 		./python
 		./popper
 		./node_js

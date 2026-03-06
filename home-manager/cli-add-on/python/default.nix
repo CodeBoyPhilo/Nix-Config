@@ -8,15 +8,16 @@
         numpy
         pandas
         click
-				huggingface-hub
-				torch
-				scikit-learn
-				seaborn
-				matplotlib
-				reportlab 
-				pdfplumber 
-				pypdf
-				pyvista
+        huggingface-hub
+        torch
+        scikit-learn
+        seaborn
+        matplotlib
+        reportlab
+        pdfplumber
+        pypdf
+        pyvista
+        mkdocs
       ]
     ))
   ];
