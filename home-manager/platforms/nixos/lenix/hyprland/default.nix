@@ -159,10 +159,10 @@ in
         force_zero_scaling = false;
       };
       windowrule = [
-        "suppressevent maximize, class:.*"
-        "nodim, class:^(firefox)"
-        "noborder, class:(neovim)"
-        "noborder, class:(nvim)"
+        "suppress_event maximize, match:class .*"
+        "no_dim on, match:class ^(firefox)"
+        "border_size 0, match:class (neovim)"
+        "border_size 0, match:class (nvim)"
         # "suppress_event maximize, match:class .*"
         # "no_dim on, match:class ^(firefox)"
         # "dim_around on, match:class ^(ghostty)"
