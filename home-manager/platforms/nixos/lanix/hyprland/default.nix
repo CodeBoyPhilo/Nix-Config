@@ -91,9 +91,12 @@ in
       decoration = {
         rounding = 10;
         blur = {
-          enabled = false;
-          size = 3;
-          passes = 1;
+          enabled = true;
+          size = 10;
+          passes = 2;
+          noise = 0.0117;
+          vibrancy = 0.1696;
+          new_optimizations = true;
         };
         dim_inactive = true;
         dim_strength = 0.2;
@@ -163,6 +166,7 @@ in
         "no_dim on, match:class ^(firefox)"
         "border_size 0, match:class (neovim)"
         "border_size 0, match:class (nvim)"
+        "match:class ^(com.mitchellh.ghostty)$, opacity 0.8 0.8"
       ];
       bind = [
         # DMS keybinds
