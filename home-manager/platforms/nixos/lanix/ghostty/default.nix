@@ -60,13 +60,13 @@ in
     };
     themes = {
       custom = {
-        # background = colors.base00;
+        background = colors.base00;
         # foreground = colors.base05;
         # selection-background = colors.base0C;
         # selection-foreground = colors.base00;
         # cursor-color = colors.base0C;
         # cursor-text = colors.base00;
-        background = "#1e1e1f";
+        # background = "#1e1e1f";
         foreground = "#cbd5e1";
         cursor-color = "#cbd5e1";
         selection-background = "#cbd5e1";
