@@ -43,6 +43,7 @@ in
         "8,monitor:HDMI-A-3"
         "9,monitor:HDMI-A-3"
         "10,monitor:HDMI-A-3"
+        "special:editor,layout:scrolling,layoutopt:direction:right"
       ];
       exec-once = [
         # "waybar"
@@ -56,7 +57,7 @@ in
         "[workspace 1 silent] ghostty"
         "[workspace 2 silent] firefox"
         # "[workspace 8 silent] wechat"
-        "[workspace 10 silent] tidal-hifi"
+        # "[workspace 10 silent] tidal-hifi"
       ];
       # exec = [
       #   "hyprctl dispatch submap global"
@@ -148,6 +149,7 @@ in
       scrolling = {
         fullscreen_on_one_column = false;
         column_width = 0.67;
+        explicit_column_widths = "0.333, 0.5, 0.667, 1.0";
         follow_focus = true;
         focus_fit_method = 0;
       };
@@ -166,7 +168,8 @@ in
         "no_dim on, match:class ^(firefox)"
         "border_size 0, match:class (neovim)"
         "border_size 0, match:class (nvim)"
-        "match:class ^(com.mitchellh.ghostty)$, opacity 0.8 0.8"
+        "opacity 0.8 0.8, match:class ^(com.mitchellh.ghostty)$"
+        "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace special:editor"
       ];
       bind = [
         # DMS keybinds
@@ -248,6 +251,9 @@ in
         "$mainMod SHIFT, l, movewindoworgroup, r"
         "$mainMod, B, changegroupactive, b"
         "$mainMod, N, changegroupactive, f"
+
+        "$mainMod CTRL, M, layoutmsg, colresize +conf"
+        "$mainMod CTRL, N, layoutmsg, colresize -conf"
 
         "$mainMod, mouse_down, workspace, e+1"
         "$mainMod, mouse_up, workspace, e-1"
