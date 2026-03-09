@@ -99,6 +99,10 @@
       url = "github:unhappychoice/gittype";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    openplot = {
+      url = "path:/home/phil_oh/Projects/Creations/OpenPlot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
@@ -121,7 +125,7 @@
             inherit system;
             config.allowUnfree = true;
           };
-          pkgs-prev= import nixpkgs-prev{
+          pkgs-prev = import nixpkgs-prev {
             inherit system;
             config.allowUnfree = true;
           };
