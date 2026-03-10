@@ -1,6 +1,7 @@
 _: {
   imports = [
     ./codex
+    ./claude-code
     ./opencode
     ./caelestia-shell
     ./dms
