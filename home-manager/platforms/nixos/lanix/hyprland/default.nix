@@ -94,7 +94,7 @@ in
         blur = {
           enabled = true;
           size = 10;
-          passes = 2;
+          passes = 3;
           noise = 0.0117;
           vibrancy = 0.1696;
           new_optimizations = true;

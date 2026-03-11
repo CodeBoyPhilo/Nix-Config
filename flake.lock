@@ -761,11 +761,11 @@
     },
     "nixpkgs-latest_2": {
       "locked": {
-        "lastModified": 1772624091,
-        "narHash": "sha256-QKyJ0QGWBn6r0invrMAK8dmJoBYWoOWy7lN+UHzW1jc=",
+        "lastModified": 1772963539,
+        "narHash": "sha256-9jVDGZnvCckTGdYT53d/EfznygLskyLQXYwJLKMPsZs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "80bdc1e5ce51f56b19791b52b2901187931f5353",
+        "rev": "9dcb002ca1690658be4a04645215baea8b95f31d",
         "type": "github"
       },
       "original": {
@@ -953,8 +953,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1773068887,
-        "narHash": "sha256-oK2gfrXE5K7gL+QSsjUOpU3wbLv3cYzIE0uoYC5rfMw=",
+        "lastModified": 1773194723,
+        "narHash": "sha256-QbxRxbBzYBTje1olwfaAYhPCsdu9MbI9pU6v20PH+YU=",
         "path": "/home/phil_oh/Projects/Creations/OpenPlot",
         "type": "path"
       },
