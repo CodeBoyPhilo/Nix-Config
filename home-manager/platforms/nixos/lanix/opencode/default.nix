@@ -6,11 +6,11 @@
     enable = true;
     settings = {
       "$schema" = "https://opencode.ai/config.json";
-      default_agent = "phira";
+      default_agent = "plan";
       permission = {
         "*" = "allow";
         bash = "allow";
-        edit = "ask";
+        edit = "allow";
       };
       theme = "maple";
       mcp = {
