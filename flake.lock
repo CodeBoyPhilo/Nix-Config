@@ -953,14 +953,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1773757151,
-        "narHash": "sha256-Tr5xzil/mJ9yZnd0i4VITiqA2NwHaH7THLnYyH4O9kI=",
-        "path": "/home/phil_oh/Projects/Creations/OpenPlot",
-        "type": "path"
+        "lastModified": 1774005364,
+        "narHash": "sha256-Fu/eNMORlWkVmNRQev0v3c0UHQjVnfzzj65NswaIscg=",
+        "owner": "phira-ai",
+        "repo": "OpenPlot",
+        "rev": "21bc0b5b5d3def8c1e29dc32b9ccbd78e2efcec9",
+        "type": "github"
       },
       "original": {
-        "path": "/home/phil_oh/Projects/Creations/OpenPlot",
-        "type": "path"
+        "owner": "phira-ai",
+        "repo": "OpenPlot",
+        "type": "github"
       }
     },
     "phira": {

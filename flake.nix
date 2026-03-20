@@ -100,7 +100,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     openplot = {
-      url = "path:/home/phil_oh/Projects/Creations/OpenPlot";
+      url = "github:phira-ai/OpenPlot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
