@@ -37,7 +37,10 @@
     inherit username;
     homeDirectory = if isDarwin then "/Users/${username}" else "/home/${username}";
 
-    sessionPath = [ "$HOME/.local/bin" ];
+    sessionPath = [
+      "$HOME/.local/bin"
+      "$HOME/Templates/opencode"
+    ];
 
     sessionVariables = lib.mkMerge [
       {

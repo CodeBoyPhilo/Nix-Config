@@ -59,6 +59,7 @@
     cudaPackages.cudatoolkit
     nvtopPackages.nvidia
     libnotify
+    unicode-character-database
   ];
 
   programs.zsh.enable = true;
