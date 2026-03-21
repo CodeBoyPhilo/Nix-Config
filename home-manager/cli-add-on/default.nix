@@ -19,5 +19,6 @@ _: {
 		./python
 		./popper
 		./node_js
+		./bat
   ];
 }
