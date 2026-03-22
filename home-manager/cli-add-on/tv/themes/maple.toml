@@ -1,0 +1,23 @@
+# general
+# background = '#000000'
+border_fg = '#6c7086'
+text_fg = '#cdd6f4'
+dimmed_text_fg = '#6c7086'
+# input
+input_text_fg = '#cdd6f4'
+result_count_fg = '#cdd6f4'
+# results
+result_name_fg = '#d2ccff'
+result_line_number_fg = '#f9e2af'
+result_value_fg = '#cdd6f4'
+selection_fg = '#f9e2af'
+selection_bg = '#3d4b5f'
+match_fg = '#a4dfae'
+# preview
+preview_title_fg = '#d5f288'
+# modes
+channel_mode_fg = '#1e1e2e'
+channel_mode_bg = '#89b4fa'
+remote_control_mode_fg = '#1e1e2e'
+remote_control_mode_bg = '#a6e3a1'
+send_to_channel_mode_fg = '#89dceb'

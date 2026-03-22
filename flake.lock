@@ -953,11 +953,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1774129076,
-        "narHash": "sha256-WPu2JH98LTq4h+KnNtx6M00jC/ClXl122EUM7WGufRk=",
+        "lastModified": 1774179118,
+        "narHash": "sha256-fB4Yx4jv9zhZOvIvu8+l31Zn24Ff0Wsr+brXuKPKfSw=",
         "owner": "phira-ai",
         "repo": "OpenPlot",
-        "rev": "0c938e31c6bf5e0d82bb715d0def63247765a32f",
+        "rev": "3a5cd8661caa437c7eb996b63f12814a7b6ae720",
         "type": "github"
       },
       "original": {

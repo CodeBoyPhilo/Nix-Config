@@ -1,0 +1,13 @@
+{ ... }:
+{
+  metadata = {
+    name = "fish-history";
+    description = "A channel to select from your fish history";
+    requirements = [ "fish" ];
+  };
+  source = {
+    command = "fish -c 'history'";
+    no_sort = true;
+    frecency = false;
+  };
+}

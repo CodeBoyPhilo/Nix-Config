@@ -20,5 +20,6 @@ _: {
 		./popper
 		./node_js
 		./bat
+		./tv
   ];
 }
