@@ -60,6 +60,7 @@
     nvtopPackages.nvidia
     libnotify
     unicode-character-database
+    localsend
   ];
 
   programs.zsh.enable = true;
