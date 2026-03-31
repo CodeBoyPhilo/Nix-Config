@@ -14,7 +14,7 @@
       platform ? "aarch64-darwin",
     }:
     let
-      isDarwin = hostname == "m1-mbp" || hostname == "intel-mbp";
+      isDarwin = hostname == "m1-mbp" || hostname == "a18p-mbn";
       isVM = hostname == "vm";
       isNixOS = hostname == "lanix" || hostname == "lenix";
 

@@ -147,13 +147,11 @@
         orientation = "bottom";
         autohide = true;
         persistent-apps = [
-          "/System/Applications/Launchpad.app"
           "/Applications/Firefox.app"
           "/Applications/Ghostty.app"
           "/Applications/Zotero.app"
           "/Applications/WeChat.app"
           "/Applications/Microsoft Outlook.app"
-          "/Applications/Obsidian.app"
         ];
         show-recents = false;
         tilesize = 48;

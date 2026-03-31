@@ -197,9 +197,9 @@
           hostname = "m1-mbp";
           platform = "aarch64-darwin";
         };
-        intel-mbp = helper.mkDarwin {
-          hostname = "intel-mbp";
-          platform = "x86_64-darwin";
+        a18p-mbn = helper.mkDarwin {
+          hostname = "a18p-mbn";
+          platform = "aarch64-darwin";
         };
       };
     };
