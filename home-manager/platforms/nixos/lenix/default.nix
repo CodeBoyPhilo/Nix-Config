@@ -13,5 +13,6 @@ _: {
     ./texlive
     ./typst
     ./zathura
+		./python
   ];
 }

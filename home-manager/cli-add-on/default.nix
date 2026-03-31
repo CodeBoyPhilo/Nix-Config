@@ -16,7 +16,6 @@ _: {
     ./zellij
 		./llama-cpp
 		# ./julia
-		./python
 		./popper
 		./node_js
 		./bat

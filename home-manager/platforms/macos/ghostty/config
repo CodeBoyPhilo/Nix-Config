@@ -15,6 +15,7 @@ keybind = cmd+n=new_window
 mouse-hide-while-typing = true
 theme = custom
 window-padding-x = 14
-macos-titlebar-style = hidden
+macos-window-buttons = visible
+macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
 shell-integration = fish

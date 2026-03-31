@@ -16,5 +16,6 @@ _: {
     ./typst
     ./zathura
     ./julia
+		./python
   ];
 }

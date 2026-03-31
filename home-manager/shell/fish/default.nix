@@ -55,11 +55,11 @@
       ${
         if hostname != "vm" then
           ''
-            export AVANTE_ANTHROPIC_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_anthropic".path})
-            export AVANTE_OPENAI_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_openai".path})
-            export AVANTE_GEMINI_API_KEY=$(cat ${config.sops.secrets."api_keys/avante_gemini".path})
-            export MORPH_API_KEY=$(cat ${config.sops.secrets."api_keys/morph".path})
-            export OPENAI_API_KEY=$(cat ${config.sops.secrets."api_keys/openai_general".path})
+            set -gx AVANTE_ANTHROPIC_API_KEY (cat ${config.sops.secrets."api_keys/avante_anthropic".path})
+            set -gx AVANTE_OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/avante_openai".path})
+            set -gx AVANTE_GEMINI_API_KEY (cat ${config.sops.secrets."api_keys/avante_gemini".path})
+            set -gx MORPH_API_KEY (cat ${config.sops.secrets."api_keys/morph".path})
+            set -gx OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/openai_general".path})
           ''
         else
           ""

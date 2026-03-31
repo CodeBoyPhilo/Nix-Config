@@ -157,7 +157,7 @@
           platform = "aarch64-darwin";
         };
         "phil_oh@a18p-mbn" = helper.mkHome {
-          hostname = "intel-mbp";
+          hostname = "a18p-mbn";
           platform = "aarch64-darwin";
         };
         # VMs
