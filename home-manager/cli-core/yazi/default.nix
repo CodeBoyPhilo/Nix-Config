@@ -17,6 +17,53 @@
     ".config/yazi/Catppuccin-Mocha.tmTheme" = {
       source = ./Catppuccin-Mocha.tmTheme;
     };
+    ".config/yazi/plugins/remote-open.yazi/main.lua" = {
+      text = ''
+        --- @since 26.1.22
+        --- @sync entry
+
+        local function is_sftp_file(url)
+        	return tostring(url):match("^sftp://") ~= nil
+        end
+
+        local function selected_sftp_urls(tab)
+        	if #tab.selected == 0 and not tab.mode.is_visual then
+        		return nil
+        	end
+
+        	local urls = {}
+        	for _, url in pairs(tab.selected) do
+        		if not is_sftp_file(url) then
+        			return nil
+        		end
+        		urls[#urls + 1] = Url(url)
+        	end
+
+        	return #urls > 0 and urls or nil
+        end
+
+        return {
+        	entry = function()
+        		local tab = cx.active
+
+        		local urls = selected_sftp_urls(tab)
+        		if urls then
+        			urls.open = true
+        			ya.emit("download", urls)
+        			return
+        		end
+
+        		local hovered = tab.current.hovered
+        		if hovered and not hovered.cha.is_dir and is_sftp_file(hovered.url) then
+        			ya.emit("download", { Url(hovered.url), open = true })
+        			return
+        		end
+
+        		ya.emit("open", {})
+        	end,
+        }
+      '';
+    };
     ".config/yazi/vfs.toml" = {
       source = ./vfs.toml;
     };
@@ -143,6 +190,16 @@
             on = [ "f" ];
             run = "plugin jump-to-char";
             desc = "Jump to char";
+          }
+          {
+            on = [ "o" ];
+            run = "plugin remote-open";
+            desc = "Open remote files via internal download";
+          }
+          {
+            on = [ "<Enter>" ];
+            run = "plugin remote-open";
+            desc = "Open remote files via internal download";
           }
           {
             on = [
