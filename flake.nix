@@ -133,10 +133,11 @@
         final: prev: {
           opencode = pkgs-latest.opencode;
           opencode-desktop = pkgs-latest.opencode-desktop;
+          codex = pkgs-latest.codex;
+          claude-code = pkgs-latest.claude-code;
+          yazi = pkgs-latest.yazi;
           zoom-us = pkgs-prev.zoom-us;
           _1password = pkgs-prev.zoom-us;
-          codex = pkgs-latest.codex;
-          yazi = pkgs-latest.yazi;
         };
 
       helper = import ./lib {

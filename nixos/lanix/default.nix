@@ -61,6 +61,8 @@
     libnotify
     unicode-character-database
     localsend
+		bun
+		chromium
   ];
 
   programs.zsh.enable = true;
