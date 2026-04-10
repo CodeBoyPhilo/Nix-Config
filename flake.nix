@@ -135,9 +135,10 @@
           opencode-desktop = pkgs-latest.opencode-desktop;
           codex = pkgs-latest.codex;
           claude-code = pkgs-latest.claude-code;
+          pi-coding-agent = pkgs-latest.pi-coding-agent;
           yazi = pkgs-latest.yazi;
           zoom-us = pkgs-prev.zoom-us;
-          _1password = pkgs-prev.zoom-us;
+          _1password = pkgs-prev._1password;
         };
 
       helper = import ./lib {

@@ -63,6 +63,7 @@
     localsend
 		bun
 		chromium
+		tailscale
   ];
 
   programs.zsh.enable = true;

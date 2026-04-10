@@ -17,5 +17,6 @@ _: {
     ./zathura
     ./julia
 		./python
+		./pi-coding-agent
   ];
 }
