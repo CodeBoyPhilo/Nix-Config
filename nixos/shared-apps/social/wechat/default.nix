@@ -1,6 +1,6 @@
-{ config, pkgs, ... }:
+{ config, pkgs-latest, ... }:
 {
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs-latest; [
     wechat
   ];
 }

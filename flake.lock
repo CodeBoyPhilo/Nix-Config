@@ -871,6 +871,22 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1752950548,
+        "narHash": "sha256-NS6BLD0lxOrnCiEOcvQCDVPXafX1/ek1dfJHX1nUIzc=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c87b95e25065c028d31a94f06a62927d18763fdf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1773507054,
         "narHash": "sha256-Q8U5VXgrcxmCxPtCCJCIZkcAX3FCZwGh1GNVIXxMND0=",
         "owner": "NixOS",
@@ -885,7 +901,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1773389992,
         "narHash": "sha256-wLdaFm1T0uzQya3eG/5+LPbmyB92jE/AnMtVY6re818=",
@@ -989,6 +1005,21 @@
         "type": "github"
       }
     },
+    "pix": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1777126441,
+        "narHash": "sha256-DNDdn7OJFQ9U9DfsNLjnCJlVrdZxjgghf2DqjPe8PJk=",
+        "path": "/home/phil_oh/Projects/Creations/Pix",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/Pix",
+        "type": "path"
+      }
+    },
     "quickshell": {
       "inputs": {
         "nixpkgs": [
@@ -1057,6 +1088,7 @@
         "nixvim": "nixvim",
         "openplot": "openplot",
         "phira": "phira",
+        "pix": "pix",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix"
@@ -1116,7 +1148,7 @@
     },
     "sops-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1773550941,
@@ -1134,7 +1166,7 @@
     },
     "spicetify-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_6",
         "systems": "systems_5"
       },
       "locked": {

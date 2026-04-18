@@ -26,39 +26,38 @@
       c = "clear";
     };
     interactiveShellInit = ''
-      fish_config theme choose "maple-dark"
+            fish_config theme choose "maple-dark"
 
-      function fish_greeting
-      	if set -q NVIM
-      			return
-      	end
+            function fish_greeting
+            	if set -q NVIM
+            			return
+            	end
 
-      	fastfetch
-      	echo 
-      end
+            	fastfetch
+            	echo 
+            end
 
-      function clear
-	       command clear
-	       
-	       if set -q NVIM
-	       		return
-	       end
+            function clear
+      	       command clear
+      	       
+      	       if set -q NVIM
+      	       		return
+      	       end
 
-	       fish_greeting
-      end
+      	       fish_greeting
+            end
 
-      function starship_transient_prompt_func
-	      starship module character
-      end
+            function starship_transient_prompt_func
+      	      starship module character
+            end
     '';
     shellInit = ''
       ${
         if hostname != "vm" then
           ''
-            set -gx AVANTE_ANTHROPIC_API_KEY (cat ${config.sops.secrets."api_keys/avante_anthropic".path})
-            set -gx AVANTE_OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/avante_openai".path})
-            set -gx AVANTE_GEMINI_API_KEY (cat ${config.sops.secrets."api_keys/avante_gemini".path})
             set -gx MORPH_API_KEY (cat ${config.sops.secrets."api_keys/morph".path})
+            set -gx LINKUP_API_KEY (cat ${config.sops.secrets."api_keys/linkup".path})
+            set -gx OPENCODE_API_KEY (cat ${config.sops.secrets."api_keys/opencode".path})
             set -gx OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/openai_general".path})
           ''
         else
