@@ -128,7 +128,6 @@
         "ALT+SHIFT,P,spawn,dms ipc call powermenu toggle"
         "ALT,C,spawn,dms ipc call control-center toggle"
         "ALT,Y,spawn,dms ipc call dankdash wallpaper"
-        "SUPER,L,spawn,hyprlock --immediate"
 
         # Session survival.
         "ALT,Q,killclient"

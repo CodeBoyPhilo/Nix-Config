@@ -11,6 +11,7 @@ let
   fg = "/home/phil_oh/Pictures/Wallpapers/nature-no-bg.png";
   stylix-colors = config.lib.stylix.colors;
   hex2rgb = inputs.nix-colors.lib.conversions.hexToRGBString;
+  lockCommand = "${lib.getExe pkgs.hyprlock} --immediate";
 
 in
 {
@@ -108,13 +109,13 @@ in
       enable = true;
       settings = {
         general = {
-          lock_cmd = "${lib.getExe pkgs.hyprlock} --immediate";
-          before_sleep_cmd = "${lib.getExe pkgs.hyprlock} --immediate";
+          lock_cmd = lockCommand;
+          before_sleep_cmd = lockCommand;
         };
         listener = [
           {
             timeout = 3600;
-            on-timeout = "${lib.getExe pkgs.hyprlock} --immediate";
+            on-timeout = lockCommand;
           }
           {
             timeout = 5400;
@@ -125,4 +126,12 @@ in
       };
     };
   };
+
+  wayland.windowManager.hyprland.settings.bind = [
+    "SUPER, L, exec, ${lockCommand}"
+  ];
+
+  wayland.windowManager.mango.settings.bind = [
+    "SUPER,L,spawn,${lockCommand}"
+  ];
 }
