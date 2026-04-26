@@ -21,7 +21,16 @@ in
   wayland.windowManager.hyprland = {
     enable = true;
     # systemd.enable = false;
-    systemd.variables = [ "--all" ];
+    systemd = {
+      variables = [ "--all" ];
+      extraCommands = lib.mkForce [
+        "systemctl --user stop mango-session.target || true"
+        "systemctl --user stop xdg-desktop-portal-wlr.service || true"
+        "systemctl --user stop hyprland-session.target || true"
+        "systemctl --user start hyprland-session.target"
+        "systemctl --user restart xdg-desktop-portal.service || true"
+      ];
+    };
     # package = null;
     # portalPackage = null;
     settings = {

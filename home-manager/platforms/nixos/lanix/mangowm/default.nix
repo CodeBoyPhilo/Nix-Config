@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -20,7 +21,17 @@
 
   wayland.windowManager.mango = {
     enable = true;
-    systemd.enable = true;
+    systemd = {
+      enable = true;
+      extraCommands = lib.mkForce [
+        "systemctl --user reset-failed"
+        "systemctl --user stop hyprland-session.target || true"
+        "systemctl --user stop mango-session.target || true"
+        "systemctl --user start mango-session.target"
+        "systemctl --user restart xdg-desktop-portal-wlr.service || true"
+        "systemctl --user restart xdg-desktop-portal.service || true"
+      ];
+    };
 
     settings = {
       monitorrule = [

@@ -59,7 +59,8 @@ in
       "/run/current-system/sw/share/xdg-desktop-portal/portals";
 
     # xdg-desktop-portal-wlr is D-Bus activatable, but Mango docs note it may
-    # not always start on demand. Start it with the graphical user session.
-    xdg-desktop-portal-wlr.wantedBy = [ "graphical-session.target" ];
+    # not always start on demand. Tie it to Mango only; Hyprland must use
+    # xdg-desktop-portal-hyprland for ScreenCast.
+    xdg-desktop-portal-wlr.wantedBy = [ "mango-session.target" ];
   };
 }
