@@ -126,6 +126,7 @@
     services.displayManager.sddm.wayland.enable = lib.mkForce false;
     services.desktopManager.plasma6.enable = lib.mkForce false;
     programs.hyprland.enable = lib.mkForce false;
+    programs.mango.enable = lib.mkForce false;
     programs.niri.enable = lib.mkForce false;
   };
 

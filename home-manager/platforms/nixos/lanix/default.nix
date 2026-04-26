@@ -9,6 +9,8 @@ _: {
     ./ghostty
     ./hyprland
     ./kitty
+    ./lock
+    ./mangowm
     ./mpd
     ./neovide
     ./niri
