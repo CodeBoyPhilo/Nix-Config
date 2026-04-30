@@ -1,8 +1,0 @@
-_: {
-  homebrew = {
-    casks = [
-			"zoom"
-    ];
-  };
-}
-

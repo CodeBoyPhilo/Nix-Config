@@ -11,6 +11,10 @@
   inputs = {
     fh.url = "https://flakehub.com/f/DeterminateSystems/fh/*";
 
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
+    den.url = "github:denful/den";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -111,105 +115,5 @@
       url = "path:/home/phil_oh/Projects/Creations/Pix";
     };
   };
-  outputs =
-    {
-      self,
-      nix-darwin,
-      nixpkgs,
-      nixpkgs-latest,
-      nixpkgs-prev,
-      nix-homebrew,
-      ...
-    }@inputs:
-    let
-      inherit (self) outputs;
-      stateVersion = "25.05";
-
-      mkLatestOverlay =
-        system:
-        let
-          pkgs-latest = import nixpkgs-latest {
-            inherit system;
-            config.allowUnfree = true;
-          };
-          pkgs-prev = import nixpkgs-prev {
-            inherit system;
-            config.allowUnfree = true;
-          };
-        in
-        final: prev: {
-          opencode = pkgs-latest.opencode;
-          opencode-desktop = pkgs-latest.opencode-desktop;
-          codex = pkgs-latest.codex;
-          claude-code = pkgs-latest.claude-code;
-          pi-coding-agent = pkgs-latest.pi-coding-agent;
-          yazi = pkgs-latest.yazi;
-          zoom-us = pkgs-prev.zoom-us;
-          _1password = pkgs-prev._1password;
-        };
-
-      helper = import ./lib {
-        inherit
-          inputs
-          outputs
-          stateVersion
-          mkLatestOverlay
-          ;
-      };
-
-    in
-    {
-      homeConfigurations = {
-        # MacBooks
-        "phil_oh@m1-mbp" = helper.mkHome {
-          hostname = "m1-mbp";
-          platform = "aarch64-darwin";
-        };
-        "phil_oh@a18p-mbn" = helper.mkHome {
-          hostname = "a18p-mbn";
-          platform = "aarch64-darwin";
-        };
-        # VMs
-        "phil_oh@vm" = helper.mkHome {
-          hostname = "vm";
-          platform = "aarch64-linux";
-        };
-        # Linux
-        "phil_oh@kubulabu" = helper.mkHome {
-          hostname = "kubulabu";
-          platform = "x86_64-linux";
-        };
-        "phil_oh@lanix" = helper.mkHome {
-          hostname = "lanix";
-          platform = "x86_64-linux";
-        };
-        "phil_oh@lenix" = helper.mkHome {
-          hostname = "lenix";
-          platform = "x86_64-linux";
-        };
-      };
-
-      nixosConfigurations = {
-        lanix = helper.mkNixOS {
-          hostname = "lanix";
-          platform = "x86_64-linux";
-        };
-
-        lenix = helper.mkNixOS {
-          hostname = "lenix";
-          platform = "x86_64-linux";
-        };
-      };
-
-      darwinConfigurations = {
-        m1-mbp = helper.mkDarwin {
-          hostname = "m1-mbp";
-          platform = "aarch64-darwin";
-        };
-        a18p-mbn = helper.mkDarwin {
-          hostname = "a18p-mbn";
-          platform = "aarch64-darwin";
-        };
-      };
-    };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
