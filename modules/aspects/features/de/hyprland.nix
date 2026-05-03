@@ -212,6 +212,7 @@ in
       };
       misc = {
         force_default_wallpaper = -1;
+        focus_on_activate = true;
       };
       device = {
         name = "epic-mouse-v1";
@@ -228,9 +229,15 @@ in
         "opacity 0.8 0.8, match:class ^(com.mitchellh.ghostty)$"
         "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace special:editor"
       ];
+      layerrule = [
+        "blur on, ignore_alpha 0, match:namespace vicinae"
+        "no_anim on, match:namespace vicinae"
+      ];
       bind = [
+        # Launcher keybind
+        "$mainMod, space, exec, vicinae toggle"
+
         # DMS keybinds
-        "$mainMod, space, exec, dms ipc call spotlight toggle"
         "$mainMod SHIFT, V, exec, dms ipc call clipboard toggle"
         "$mainMod, comma, exec, dms ipc call settings toggle"
         "$mainMod SHIFT, N, exec, dms ipc call notepad toggle"
@@ -754,6 +761,7 @@ in
       };
       misc = {
         force_default_wallpaper = -1;
+        focus_on_activate = true;
       };
       device = {
         name = "epic-mouse-v1";
@@ -774,9 +782,15 @@ in
         # "workspace special:obsidian, match:class ^(obsidian)$"
         # "workspace special:btop, match:title ^(btop)$"
       ];
+      layerrule = [
+        "blur on, ignore_alpha 0, match:namespace vicinae"
+        "no_anim on, match:namespace vicinae"
+      ];
       bind = [
+        # Launcher keybind
+        "$mainMod, space, exec, vicinae toggle"
+
         # DMS keybinds
-        "$mainMod, space, exec, dms ipc call spotlight toggle"
         "$mainMod SHIFT, V, exec, dms ipc call clipboard toggle"
         "$mainMod, comma, exec, dms ipc call settings toggle"
         "$mainMod SHIFT, N, exec, dms ipc call notepad toggle"
