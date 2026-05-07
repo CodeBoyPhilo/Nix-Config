@@ -5,17 +5,36 @@
       hostname,
       inputs,
       pkgs,
+      config,
       ...
     }:
     if hostname == "lanix" then
-    {
-      home.packages = [
-        pkgs.pi-coding-agent
-        inputs.pix.packages.${pkgs.system}.pix
-        inputs.pix.packages.${pkgs.system}.sync-pix-config
-      ];
+      {
+        imports = [ inputs.pix.homeManagerModules.agentmemory ];
+        home.packages = [
+          inputs.pix.packages.${pkgs.system}.pix
+          inputs.pix.packages.${pkgs.system}.sync-pix-config
+        ];
+        services.pix.agentmemory = {
+          systemd.enable = true;
 
-    }
+          graphExtraction.enable = true;
+          consolidation.enable = true;
+          autoCompress.enable = false;
+          injectContext.enable = false;
+
+          stateDir = "${config.home.homeDirectory}/.agentmemory";
+          environmentFile = "${config.home.homeDirectory}/.agentmemory/.env";
+          manageEnvironmentFile = true;
+
+          port = 3111;
+          secrets = {
+            anthropicApiKeyFile = config.sops.secrets."api_keys/claude_general".path;
+            openaiApiKeyFile = config.sops.secrets."api_keys/openai_general".path;
+          };
+          extraEnvironment = { };
+        };
+      }
     else
       { };
 }

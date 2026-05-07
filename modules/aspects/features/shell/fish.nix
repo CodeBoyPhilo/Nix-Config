@@ -32,30 +32,30 @@ in
           c = "clear";
         };
         interactiveShellInit = ''
-                fish_config theme choose "maple-dark"
+                    fish_config theme choose "maple-dark"
 
-                function fish_greeting
-                	if set -q NVIM
-                			return
-                	end
+                    function fish_greeting
+                    	if set -q NVIM
+                    			return
+                    	end
 
-                	fastfetch
-                	echo 
-                end
+                    	fastfetch
+                    	echo 
+                    end
 
-                function clear
-          	       command clear
-      	       
-          	       if set -q NVIM
-          	       		return
-          	       end
+                    function clear
+              	       command clear
+          	       
+              	       if set -q NVIM
+              	       		return
+              	       end
 
-          	       fish_greeting
-                end
+              	       fish_greeting
+                    end
 
-                function starship_transient_prompt_func
-          	      starship module character
-                end
+                    function starship_transient_prompt_func
+              	      starship module character
+                    end
         '';
         shellInit = ''
           ${
@@ -65,6 +65,7 @@ in
                 set -gx LINKUP_API_KEY (cat ${config.sops.secrets."api_keys/linkup".path})
                 set -gx OPENCODE_API_KEY (cat ${config.sops.secrets."api_keys/opencode".path})
                 set -gx OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/openai_general".path})
+                set -gx ANTHROPIC_API_KEY (cat ${config.sops.secrets."api_keys/claude_general".path})
               ''
             else
               ""
@@ -84,6 +85,5 @@ in
         enable = true;
         enableFishIntegration = true;
       };
-    }
-;
+    };
 }

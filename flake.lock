@@ -1005,11 +1005,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1752950548,
-        "narHash": "sha256-NS6BLD0lxOrnCiEOcvQCDVPXafX1/ek1dfJHX1nUIzc=",
+        "lastModified": 1777954456,
+        "narHash": "sha256-hGdgeU2Nk87RAuZyYjyDjFL6LK7dAZN5RE9+hrDTkDU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c87b95e25065c028d31a94f06a62927d18763fdf",
+        "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
         "type": "github"
       },
       "original": {
@@ -1176,8 +1176,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1777796048,
-        "narHash": "sha256-70mipDpEINPlrFSPEG59qXnmhzjQXYEmWgTtDFysb0M=",
+        "lastModified": 1778393021,
+        "narHash": "sha256-dn+IUSunaY6QH/R+DRrDgXnf6I2Gtggno/Y8PvHS7Ag=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
