@@ -73,7 +73,7 @@ in
             custom =
               if isLanix then
                 {
-                  background = colors.base00;
+                  background = "#1e1e1f";
                   foreground = "#cbd5e1";
                   cursor-color = "#cbd5e1";
                   selection-background = "#cbd5e1";

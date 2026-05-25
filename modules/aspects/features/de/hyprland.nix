@@ -135,7 +135,7 @@
                     gaps_in = 5;
                     gaps_out = 20;
                     border_size = 3;
-                    "col.active_border" = "rgba(8fc7ffff)";
+                    "col.active_border" = "rgba(d2ccffff)";
                     "col.inactive_border" = "rgba(00000000)";
                     layout = "dwindle";
                     allow_tearing = false;
@@ -237,6 +237,9 @@
                     "suppress_event maximize, match:class .*"
                     "opacity 0.8 0.8, match:class ^(com.mitchellh.ghostty)$"
                     "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace special:editor"
+                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 5"
+                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 6"
+                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 7"
                   ];
                   layerrule = [
                     "blur on, ignore_alpha 0, match:namespace vicinae"
