@@ -46,6 +46,7 @@
       den.aspects.kitty
       den.aspects.neovide
       den.aspects.ghostty
+      den.aspects.hunk
     ];
 
     # Linux-only Home Manager desktop/dev layer.
