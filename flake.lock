@@ -688,11 +688,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1774345824,
-        "narHash": "sha256-9w4y253XnzyUzZrinWO0+CSDDLKm1IDSe0niSXKoEvA=",
+        "lastModified": 1779086637,
+        "narHash": "sha256-tp6r3+LKtR2iBUp8sbj1JGFvQ1zUAX4pGK0WQkWD4Ys=",
         "owner": "codeboyphilo",
         "repo": "nixvim-config",
-        "rev": "aea64052b2479f4022125b52670db77eebafe914",
+        "rev": "91062aaa055b0b3c5d6e353d1fcefa1f4f3fe742",
         "type": "github"
       },
       "original": {
@@ -1176,8 +1176,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1778678132,
-        "narHash": "sha256-m4qoiZKR0+YcQR5p0dROb8/ywWoOBNp5E8Gp6iGh1/0=",
+        "lastModified": 1779857673,
+        "narHash": "sha256-pohJXCd5FZF/Sz6xK5+E0vJv2fcPxyLIPU9RyRLa4cg=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },

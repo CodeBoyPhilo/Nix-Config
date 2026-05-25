@@ -8,6 +8,12 @@
       };
       hardware.nvidia-container-toolkit.enable = true;
 
+      programs.singularity = {
+        enable = true;
+        package = pkgs.apptainer;
+        enableSuid = false;
+      };
+
       environment.systemPackages = [ pkgs.distrobox ];
 
       virtualisation.libvirtd.enable = true;
