@@ -117,6 +117,10 @@
       url = "github:phira-ai/OpenPlot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    openwhispr = {
+      url = "github:OpenWhispr/openwhispr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     pix = {
       url = "path:/home/phil_oh/Projects/Creations/Pix";
     };

@@ -1242,6 +1242,26 @@
         "type": "github"
       }
     },
+    "openwhispr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781916604,
+        "narHash": "sha256-aaqDtCanahK+kyintAbloqFeMoIMncDJ/X5sMaumRXk=",
+        "owner": "OpenWhispr",
+        "repo": "openwhispr",
+        "rev": "caceaf3f1f1b323e88d4b0452e71e8389d5ea019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "OpenWhispr",
+        "repo": "openwhispr",
+        "type": "github"
+      }
+    },
     "phira": {
       "inputs": {
         "home-manager": [
@@ -1352,6 +1372,7 @@
         "nixpkgs-prev": "nixpkgs-prev",
         "nixvim": "nixvim",
         "openplot": "openplot",
+        "openwhispr": "openwhispr",
         "phira": "phira",
         "pix": "pix",
         "sops-nix": "sops-nix",

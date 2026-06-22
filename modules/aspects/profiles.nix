@@ -105,6 +105,7 @@
       den.aspects.libreoffice
       den.aspects.obsidian
       den.aspects.gadgets
+      den.aspects.openwhispr
       den.aspects.steam
       den.aspects.spotify
       den.aspects.tidal
