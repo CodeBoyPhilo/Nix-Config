@@ -103,6 +103,7 @@
       den.aspects.obs
       den.aspects.db
       den.aspects.firefox
+      den.aspects.zen-browser
       den.aspects.libreoffice
       den.aspects.obsidian
       den.aspects.gadgets
