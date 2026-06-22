@@ -147,8 +147,10 @@
                       render_titles = true;
                       font_family = "Maple Mono NF CN";
                       font_weight_active = "bold";
+                      height = 30;
                       font_size = 22;
-                      text_offset = 8;
+                      text_offset = 5;
+                      text_padding = 2;
                       indicator_gap = 2;
 											indicator_height = 5;
                       gaps_out = 6;
@@ -248,6 +250,9 @@
                   bind = [
                     # Launcher keybind
                     "$mainMod, space, exec, vicinae toggle"
+
+                    # OpenWhispr keybind. Managed here because OpenWhispr runtime Hyprland bind dies on hyprctl reload.
+                    "CTRL SHIFT, grave, exec, ${pkgs.dbus}/bin/dbus-send --session --type=method_call --dest=com.openwhispr.App /com/openwhispr/App com.openwhispr.App.Toggle"
 
                     # DMS keybinds
                     "$mainMod SHIFT, V, exec, dms ipc call clipboard toggle"
