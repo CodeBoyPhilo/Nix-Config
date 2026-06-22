@@ -63,6 +63,7 @@
       den.aspects.caelestia-shell
       den.aspects.dms
       den.aspects.vicinae
+      den.aspects.chatgpt
       den.aspects.hyprland
       den.aspects.mangowm
       den.aspects.niri
