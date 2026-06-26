@@ -5,6 +5,7 @@
       inputs,
       lib,
       pkgs,
+      username,
       ...
     }:
     let
@@ -16,8 +17,52 @@
         };
       };
 
+      zenProfilePath = ".zen/waupnak9.default";
+
+      zenUserChromeCss = pkgs.writeText "zen-userChrome.css" ''
+        /* Local Zen UI overrides. */
+
+        .tab-text.tab-label {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        .zen-current-workspace-indicator-name {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #urlbar-input {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #preferences-button {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #zen-expand-sidebar-button {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #back-button {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #forward-button {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+
+        #reload-button {
+          color: rgba(255, 255, 255, 1) !important;
+        }
+      '';
+
+      zenLegacyUserJs = pkgs.writeText "zen-user-js-legacy-cleanup" ''
+        // Enable profile chrome CSS overrides.
+        user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+      '';
+
       prefs = {
         "layout.css.devPixelsPerPx" = "1.5";
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
       extensions = [
@@ -27,36 +72,66 @@
       ];
     in
     {
-      environment.systemPackages = [
-        (pkgs.wrapFirefox
-          inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped
-          {
-            extraPrefs = lib.concatLines (
-              lib.mapAttrsToList (
-                name: value: "lockPref(${lib.strings.toJSON name}, ${lib.strings.toJSON value});"
-              ) prefs
-            );
+      imports = [ inputs.sine-nix.nixosModules.default ];
 
-            extraPolicies = {
-              DisableTelemetry = true;
-              DisableFirefoxStudies = true;
-              DisablePocket = true;
+      programs.sine = {
+        enable = true;
+        user = username;
+        mods = [
+          "Nebula"
+        ];
 
-              ExtensionSettings = builtins.listToAttrs extensions;
+        browsers = {
+          zen = {
+            enable = true;
+            profilePath = zenProfilePath;
+            unwrappedPackage = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped;
+            wrapFirefoxArgs = {
+              extraPrefs = lib.concatLines (
+                lib.mapAttrsToList (
+                  name: value: "lockPref(${lib.strings.toJSON name}, ${lib.strings.toJSON value});"
+                ) prefs
+              );
 
-              SearchEngines = {
-                Default = "ddg";
-                Add = [
-                  {
-                    Name = "NixOS Packages";
-                    URLTemplate = "https://search.nixos.org/packages?query={searchTerms}";
-                    Alias = "@np";
-                  }
-                ];
+              extraPolicies = {
+                DisableTelemetry = true;
+                DisableFirefoxStudies = true;
+                DisablePocket = true;
+
+                ExtensionSettings = builtins.listToAttrs extensions;
+
+                SearchEngines = {
+                  Default = "ddg";
+                  Add = [
+                    {
+                      Name = "NixOS Packages";
+                      URLTemplate = "https://search.nixos.org/packages?query={searchTerms}";
+                      Alias = "@np";
+                    }
+                  ];
+                };
               };
             };
-          }
-        )
-      ];
+          };
+
+          firefox.enable = false;
+        };
+      };
+
+      system.activationScripts.zenUserChrome = {
+        deps = [ "users" ];
+        text = ''
+          target=${lib.escapeShellArg "/home/${username}/${zenProfilePath}"}
+          install -d -m 0755 -o ${lib.escapeShellArg username} -g users "$target/chrome"
+          install -m 0644 -o ${lib.escapeShellArg username} -g users ${zenUserChromeCss} "$target/chrome/userChrome.css"
+
+          if [ -f "$target/user.js" ] && cmp -s "$target/user.js" ${zenLegacyUserJs}; then
+            rm -f "$target/user.js"
+            echo "Removed old imperative Zen user.js"
+          fi
+
+          echo "Installed Zen userChrome.css at $target/chrome/userChrome.css"
+        '';
+      };
     };
 }

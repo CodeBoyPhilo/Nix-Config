@@ -1393,6 +1393,7 @@
         "openwhispr": "openwhispr",
         "phira": "phira",
         "pix": "pix",
+        "sine-nix": "sine-nix",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
@@ -1471,6 +1472,40 @@
       "original": {
         "owner": "wlrfx",
         "repo": "scenefx",
+        "type": "github"
+      }
+    },
+    "sine-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "sine-store": "sine-store"
+      },
+      "locked": {
+        "lastModified": 1782465565,
+        "narHash": "sha256-O2i/v5b034OKmVQLZbXP2/9MhovTBHsYa3H6JGBrBlA=",
+        "path": "/home/phil_oh/Projects/Creations/Sine-Nix",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/Sine-Nix",
+        "type": "path"
+      }
+    },
+    "sine-store": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782453357,
+        "narHash": "sha256-Oc0fxPLUp7SrD2flwOedm2/d+t751rDchmDgBlFXbBU=",
+        "owner": "sineorg",
+        "repo": "store",
+        "rev": "e3dbd21a9b5b7e6f1d9d1d830c333ea1dec09599",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sineorg",
+        "repo": "store",
         "type": "github"
       }
     },
