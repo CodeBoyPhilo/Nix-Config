@@ -47,8 +47,31 @@
           exec "$ydotool" key --key-delay=35 164:1 164:0
         fi
 
+        active_window_prefers_terminal_paste() {
+          local active_window_class
+          active_window_class="$(${pkgs.hyprland}/bin/hyprctl activewindow -j 2>/dev/null |
+            while IFS= read -r line; do
+              case "$line" in
+                *'"class"'*|*'"initialClass"'*) printf '%s\n' "$line" ;;
+              esac
+            done)" || return 1
+          active_window_class="''${active_window_class,,}"
+          case "$active_window_class" in
+            *ghostty*|*kitty*|*alacritty*|*wezterm*|*foot*|*gnome-terminal*|*konsole*|*xterm*|*urxvt*|*rxvt*|*tilix*|*terminator*|*yakuake*)
+              return 0
+              ;;
+          esac
+          return 1
+        }
+
         # Let wl-copy/Electron clipboard ownership settle and let OpenWhispr yield focus.
         ${pkgs.coreutils}/bin/sleep 0.18
+
+        # OpenWhispr may classify Hyprland/Ghostty too early while its overlay is still active.
+        # Re-check focused window after focus returns so terminal targets get Ctrl+Shift+V.
+        if [ "$mode" = ctrl_v ] && active_window_prefers_terminal_paste; then
+          mode=ctrl_shift_v
+        fi
 
         case "$mode" in
           shift_insert)
