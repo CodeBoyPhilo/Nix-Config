@@ -67,6 +67,24 @@
             }:
             let
               stylix-colors = config.lib.stylix.colors;
+              workspaceSwitch = pkgs.writeShellScript "hyprland-workspace-switch" ''
+                target="''${1:?workspace target required}"
+                style=slidevert
+
+                case "$target" in
+                  5|6|7)
+                    style=slide
+                    ;;
+                  e+*|e-*)
+                    active_monitor="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j | ${pkgs.jq}/bin/jq -r '.monitor // empty' 2>/dev/null || true)"
+                    case "$active_monitor" in
+                      HDMI-A-4) style=slide ;;
+                    esac
+                    ;;
+                esac
+
+                ${pkgs.hyprland}/bin/hyprctl --batch "keyword animation workspaces, 1, 7, menu_decel, $style ; keyword animation workspaces, 1, 5, wind, $style ; dispatch workspace $target"
+              '';
             in
             {
               wayland.windowManager.hyprland = {
@@ -207,8 +225,8 @@
                       "layersOut, 1, 1.6, menu_accel"
                       "fadeLayersIn, 1, 2, menu_decel"
                       "fadeLayersOut, 1, 4.5, menu_accel"
-                      "workspaces, 1, 7, menu_decel, slide"
-                      "workspaces, 1, 5, wind"
+                      "workspaces, 1, 7, menu_decel, slidevert"
+                      "workspaces, 1, 5, wind, slidevert"
                       "specialWorkspace, 1, 3, md3_decel, slidefadevert 15%"
                       "specialWorkspace, 1, 3, md3_decel, slidevert"
                     ];
@@ -294,16 +312,16 @@
                     # "$mainMod SHIFT, k, swapwindow, u"
                     # "$mainMod SHIFT, l, swapwindow, r"
 
-                    "$mainMod, 1, workspace, 1"
-                    "$mainMod, 2, workspace, 2"
-                    "$mainMod, 3, workspace, 3"
-                    "$mainMod, 4, workspace, 4"
-                    "$mainMod, 5, workspace, 5"
-                    "$mainMod, 6, workspace, 6"
-                    "$mainMod, 7, workspace, 7"
-                    "$mainMod, 8, workspace, 8"
-                    "$mainMod, 9, workspace, 9"
-                    "$mainMod, 0, workspace, 10"
+                    "$mainMod, 1, exec, ${workspaceSwitch} 1"
+                    "$mainMod, 2, exec, ${workspaceSwitch} 2"
+                    "$mainMod, 3, exec, ${workspaceSwitch} 3"
+                    "$mainMod, 4, exec, ${workspaceSwitch} 4"
+                    "$mainMod, 5, exec, ${workspaceSwitch} 5"
+                    "$mainMod, 6, exec, ${workspaceSwitch} 6"
+                    "$mainMod, 7, exec, ${workspaceSwitch} 7"
+                    "$mainMod, 8, exec, ${workspaceSwitch} 8"
+                    "$mainMod, 9, exec, ${workspaceSwitch} 9"
+                    "$mainMod, 0, exec, ${workspaceSwitch} 10"
                     "$mainMod SHIFT, 1, movetoworkspace, 1"
                     "$mainMod SHIFT, 2, movetoworkspace, 2"
                     "$mainMod SHIFT, 3, movetoworkspace, 3"
@@ -336,8 +354,8 @@
                     "$mainMod CTRL, M, layoutmsg, colresize +conf"
                     "$mainMod CTRL, N, layoutmsg, colresize -conf"
 
-                    "$mainMod, mouse_down, workspace, e+1"
-                    "$mainMod, mouse_up, workspace, e-1"
+                    "$mainMod, mouse_down, exec, ${workspaceSwitch} e+1"
+                    "$mainMod, mouse_up, exec, ${workspaceSwitch} e-1"
 
                     ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05+"
                     ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05-"
