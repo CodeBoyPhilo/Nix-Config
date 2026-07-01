@@ -128,6 +128,10 @@
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    herdr = {
+      url = "github:ogulcancelik/herdr/v0.7.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     chatgpt-desktop = {
       url = "path:/home/phil_oh/Projects/Creations/ChatGPT";
       inputs.nixpkgs.follows = "nixpkgs";

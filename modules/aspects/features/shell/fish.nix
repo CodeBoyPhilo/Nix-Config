@@ -33,7 +33,7 @@ in
 					h = "hunk show";
         };
         interactiveShellInit = ''
-                    fish_config theme choose "maple-dark"
+                    fish_config theme choose --color-theme=dark "maple-dark"
 
                     function fish_greeting
                     	if set -q NVIM

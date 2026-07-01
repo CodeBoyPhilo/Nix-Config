@@ -54,6 +54,7 @@
       den.aspects.opencode
       den.aspects.codex
       den.aspects.claude-code
+      den.aspects.herdr
       den.aspects.python
       den.aspects.julia
       den.aspects.zathura
