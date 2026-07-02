@@ -1,6 +1,17 @@
 { den, ... }:
 {
   den.aspects = {
+    codexbar.homeManager =
+      { inputs, hostname, pkgs, ... }:
+      if hostname == "lanix" then
+        {
+          home.packages = [
+            inputs.codexbar.packages.${pkgs.stdenv.hostPlatform.system}.default
+          ];
+        }
+      else
+        { };
+
     # Standalone Home Manager features shared by Linux and Darwin homes.
     hm-common.includes = [
       den.aspects.home-base
@@ -53,6 +64,7 @@
     hm-linux.includes = [
       den.aspects.opencode
       den.aspects.codex
+      den.aspects.codexbar
       den.aspects.claude-code
       den.aspects.herdr
       den.aspects.python
@@ -65,6 +77,7 @@
       den.aspects.dms
       den.aspects.vicinae
       den.aspects.chatgpt
+      den.aspects.claude-desktop
       den.aspects.hyprland
       den.aspects.mangowm
       den.aspects.niri

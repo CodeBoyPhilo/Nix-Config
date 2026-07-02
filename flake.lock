@@ -211,6 +211,40 @@
         "type": "path"
       }
     },
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1782990580,
+        "narHash": "sha256-weXDJdfYYjhKWS50M31x60tHmiWgFBDJIILjez5Deys=",
+        "path": "/home/phil_oh/Projects/Creations/Claude",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/Claude",
+        "type": "path"
+      }
+    },
+    "codexbar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1782976163,
+        "narHash": "sha256-e1YtqzYACgT2t0HQmwE/ilKY6QxghZo6jvbYpOP/Dgw=",
+        "path": "/home/phil_oh/Projects/Creations/CodexBar-Nix",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/CodexBar-Nix",
+        "type": "path"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1758758545,
@@ -1386,6 +1420,8 @@
         "blink-cmp": "blink-cmp",
         "caelestia-shell": "caelestia-shell",
         "chatgpt-desktop": "chatgpt-desktop",
+        "claude-desktop": "claude-desktop",
+        "codexbar": "codexbar",
         "dankMaterialShell": "dankMaterialShell",
         "den": "den",
         "dgop": "dgop",

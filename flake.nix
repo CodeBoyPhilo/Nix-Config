@@ -136,12 +136,20 @@
       url = "path:/home/phil_oh/Projects/Creations/ChatGPT";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    claude-desktop = {
+      url = "path:/home/phil_oh/Projects/Creations/Claude";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sine-nix = {
       url = "path:/home/phil_oh/Projects/Creations/Sine-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    codexbar = {
+      url = "path:/home/phil_oh/Projects/Creations/CodexBar-Nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
