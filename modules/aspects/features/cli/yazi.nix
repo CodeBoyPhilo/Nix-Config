@@ -82,7 +82,6 @@ in
         shellWrapperName = "y";
 
         plugins = {
-          "full-border" = pkgs.yaziPlugins.full-border;
           "jump-to-char" = pkgs.yaziPlugins.jump-to-char;
         };
 
