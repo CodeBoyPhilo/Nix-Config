@@ -152,6 +152,10 @@
       url = "path:/home/phil_oh/Projects/Creations/CodexBar-Nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tuxedo = {
+      url = "path:/home/phil_oh/Projects/Creations/Tuxedo-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

@@ -67,6 +67,7 @@
       den.aspects.codexbar
       den.aspects.claude-code
       den.aspects.herdr
+      den.aspects.tuxedo
       den.aspects.python
       den.aspects.julia
       den.aspects.zathura

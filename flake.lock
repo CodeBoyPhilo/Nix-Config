@@ -1362,8 +1362,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1782895897,
-        "narHash": "sha256-HLHJY6+DqcKQyKBVAoSo+fnQOdZHVEJbni2mHuwF0cw=",
+        "lastModified": 1783066654,
+        "narHash": "sha256-1zst+54dOduyRPR3RZbR2ewU8D6Tuz49lt4jFz5HVRU=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
@@ -1455,6 +1455,7 @@
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
+        "tuxedo": "tuxedo",
         "vicinae": "vicinae",
         "vicinae-extensions": "vicinae-extensions",
         "zen-browser": "zen-browser"
@@ -1873,6 +1874,41 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tuxedo": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "tuxedo-src": "tuxedo-src"
+      },
+      "locked": {
+        "lastModified": 1783225729,
+        "narHash": "sha256-BPyexkPu1Lx5cO1pZEQntPkZ+Kz2yIGTQ/jAUDUc6P4=",
+        "path": "/home/phil_oh/Projects/Creations/Tuxedo-Nix",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/Tuxedo-Nix",
+        "type": "path"
+      }
+    },
+    "tuxedo-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781645191,
+        "narHash": "sha256-1uTa+S1bUyBsWy5FpmXFbggFc7lMbnDKul0h1O4NvMI=",
+        "owner": "webstonehq",
+        "repo": "tuxedo",
+        "rev": "bc6a81258978d074317dfc1b1482e968dce65f03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "webstonehq",
+        "ref": "v2026.6.3",
+        "repo": "tuxedo",
         "type": "github"
       }
     },
