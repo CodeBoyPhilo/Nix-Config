@@ -17,6 +17,7 @@
     enable = true;
 
     systemd.enable = true;
+    quickshell.package = pkgs.quickshell;
 
     # dgop isn't in nixpkgs stable; use our flake input.
     dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -40,6 +41,7 @@
     enable = true;
 
     systemd.enable = true;
+    quickshell.package = pkgs.quickshell;
 
     # dgop isn't in nixpkgs stable; use our flake input.
     dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;

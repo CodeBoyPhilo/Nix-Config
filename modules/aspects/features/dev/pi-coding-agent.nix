@@ -12,8 +12,8 @@
       {
         imports = [ inputs.pix.homeManagerModules.agentmemory ];
         home.packages = [
-          inputs.pix.packages.${pkgs.system}.pix
-          inputs.pix.packages.${pkgs.system}.sync-pix-config
+          inputs.pix.packages.${pkgs.stdenv.hostPlatform.system}.pix
+          inputs.pix.packages.${pkgs.stdenv.hostPlatform.system}.sync-pix-config
         ];
         services.pix.agentmemory = {
           systemd.enable = true;

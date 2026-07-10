@@ -218,8 +218,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1782990580,
-        "narHash": "sha256-weXDJdfYYjhKWS50M31x60tHmiWgFBDJIILjez5Deys=",
+        "lastModified": 1784438315,
+        "narHash": "sha256-P1De0B80r3K9ogoEjCQhIgh8f/MvkcG734g7TH2PrzM=",
         "path": "/home/phil_oh/Projects/Creations/Claude",
         "type": "path"
       },
@@ -638,19 +638,19 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1782308245,
-        "narHash": "sha256-/WnsUO1DuSmBfVo8LCFaDJEZvSrYnJZPyRNqASbPzV8=",
+        "lastModified": 1784336211,
+        "narHash": "sha256-JrbsRQXYeNnVr5DFzwq4BgXsPKhWPlJ65fSU01gicSQ=",
         "owner": "ogulcancelik",
         "repo": "herdr",
-        "rev": "dbc45f6306bda3eee681d73a14b48ffbb39f3fcc",
+        "rev": "02a6e874f67800891b5a549297219ed6f3ce0f2f",
         "type": "github"
       },
       "original": {
         "owner": "ogulcancelik",
-        "ref": "v0.7.1",
         "repo": "herdr",
         "type": "github"
       }
@@ -1362,8 +1362,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1783066654,
-        "narHash": "sha256-1zst+54dOduyRPR3RZbR2ewU8D6Tuz49lt4jFz5HVRU=",
+        "lastModified": 1784437769,
+        "narHash": "sha256-OKMuhKYXFWMJppjgx3r9YM/Vk3ZRxAj+AD1af77wkJg=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
@@ -1505,6 +1505,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "f1ccb14649cf87e48051a6ac3a571b4a57d84ff3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "herdr",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1783577481,
+        "narHash": "sha256-EWMxOWrJ031f8f/lrcEmhTRs4npw1/5N3Hcjin846c8=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "4cdea398dc491b082dccdce0fad1ed0b75fa3394",
         "type": "github"
       },
       "original": {
@@ -1885,8 +1906,8 @@
         "tuxedo-src": "tuxedo-src"
       },
       "locked": {
-        "lastModified": 1783225729,
-        "narHash": "sha256-BPyexkPu1Lx5cO1pZEQntPkZ+Kz2yIGTQ/jAUDUc6P4=",
+        "lastModified": 1784259221,
+        "narHash": "sha256-DnMBPGgDl1+XB+/o1Xm+2PM9C0mGiHhDu/FgCNxCXJ8=",
         "path": "/home/phil_oh/Projects/Creations/Tuxedo-Nix",
         "type": "path"
       },
@@ -1898,16 +1919,16 @@
     "tuxedo-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1781645191,
-        "narHash": "sha256-1uTa+S1bUyBsWy5FpmXFbggFc7lMbnDKul0h1O4NvMI=",
+        "lastModified": 1784101523,
+        "narHash": "sha256-4tkKjFQN6giCBVOs8K/EjGFAG73CWtPGC4e8YPpxFEs=",
         "owner": "webstonehq",
         "repo": "tuxedo",
-        "rev": "bc6a81258978d074317dfc1b1482e968dce65f03",
+        "rev": "4077422c002db0d5e92883ea194e36b0e63f0640",
         "type": "github"
       },
       "original": {
         "owner": "webstonehq",
-        "ref": "v2026.6.3",
+        "ref": "v2026.7.1",
         "repo": "tuxedo",
         "type": "github"
       }

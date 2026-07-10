@@ -10,6 +10,25 @@
   pkgs,
   ...
 }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  scenefx = inputs.mango.inputs.scenefx.packages.${system}.scenefx.overrideAttrs (_: {
+    buildInputs = with pkgs; [
+      libdrm
+      libxkbcommon
+      pixman
+      libGL
+      mesa
+      wayland
+      wayland-protocols
+      wlroots_0_19
+      libgbm
+      libxcb
+      libxcb-wm
+    ];
+  });
+  mango = inputs.mango.packages.${system}.mango.override { inherit scenefx; };
+in
 {
   imports = [ inputs.mango.hmModules.mango ];
 
@@ -27,6 +46,8 @@
 
   wayland.windowManager.mango = {
     enable = true;
+    package = mango;
+
     systemd = {
       enable = true;
       extraCommands = lib.mkForce [

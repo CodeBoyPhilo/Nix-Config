@@ -1,4 +1,6 @@
 .DS_Store
 .pi/
+.pi-subagents/
 .claude/
+.codex/
 docs/
