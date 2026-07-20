@@ -235,8 +235,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1782976163,
-        "narHash": "sha256-e1YtqzYACgT2t0HQmwE/ilKY6QxghZo6jvbYpOP/Dgw=",
+        "lastModified": 1784521735,
+        "narHash": "sha256-KnNdmHUtgIl2rB9oyIkB1QDBCMGBsdc6Mnw6jFt8cCs=",
         "path": "/home/phil_oh/Projects/Creations/CodexBar-Nix",
         "type": "path"
       },
