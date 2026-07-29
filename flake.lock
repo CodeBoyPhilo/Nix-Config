@@ -131,7 +131,7 @@
           "hunk",
           "nixpkgs"
         ],
-        "systems": "systems",
+        "systems": "systems_2",
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
@@ -201,8 +201,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1782133613,
-        "narHash": "sha256-z/lJ9cWSrwHNBSdFx7/xQ5OdzKH4uGHla8GJdCaGLFY=",
+        "lastModified": 1784698426,
+        "narHash": "sha256-9/kUGGbqaVlHJQiEqPgZojGduUYwFeEEDldFsPct1qE=",
         "path": "/home/phil_oh/Projects/Creations/ChatGPT",
         "type": "path"
       },
@@ -218,14 +218,35 @@
         ]
       },
       "locked": {
-        "lastModified": 1784438315,
-        "narHash": "sha256-P1De0B80r3K9ogoEjCQhIgh8f/MvkcG734g7TH2PrzM=",
+        "lastModified": 1784698426,
+        "narHash": "sha256-LptWIMgFwBXd2CzdvvM5eeDu3jyaEwChrJvY+/kRP/c=",
         "path": "/home/phil_oh/Projects/Creations/Claude",
         "type": "path"
       },
       "original": {
         "path": "/home/phil_oh/Projects/Creations/Claude",
         "type": "path"
+      }
+    },
+    "codex-desktop-linux": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785262240,
+        "narHash": "sha256-8IpGVDWja41NGDAx1tW7K/uMxh6rmCuWbpNpF7rStf8=",
+        "owner": "ilysenko",
+        "repo": "codex-desktop-linux",
+        "rev": "84f79e9744eb8f94958cb9c7fbd2b54d9e5722b0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ilysenko",
+        "repo": "codex-desktop-linux",
+        "type": "github"
       }
     },
     "codexbar": {
@@ -526,7 +547,7 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems_2"
+        "systems": "systems"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -562,7 +583,25 @@
     },
     "flake-utils_3": {
       "inputs": {
-        "systems": "systems_5"
+        "systems": "systems_4"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_4": {
+      "inputs": {
+        "systems": "systems_6"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -642,11 +681,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1784336211,
-        "narHash": "sha256-JrbsRQXYeNnVr5DFzwq4BgXsPKhWPlJ65fSU01gicSQ=",
+        "lastModified": 1784760594,
+        "narHash": "sha256-SlmAeR1bZE3+kwpVZXK4iFEDOaaaDZZPfYOeCsdeIxU=",
         "owner": "ogulcancelik",
         "repo": "herdr",
-        "rev": "02a6e874f67800891b5a549297219ed6f3ce0f2f",
+        "rev": "2a20e90a026936d0d5b96823d74e2e4fe13a166f",
         "type": "github"
       },
       "original": {
@@ -801,7 +840,7 @@
         "blink-cmp": [
           "blink-cmp"
         ],
-        "flake-utils": "flake-utils",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -829,7 +868,7 @@
         "blink-cmp": [
           "blink-cmp"
         ],
-        "flake-utils": "flake-utils_2",
+        "flake-utils": "flake-utils_3",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1016,11 +1055,11 @@
     },
     "nixpkgs-latest_2": {
       "locked": {
-        "lastModified": 1782723713,
-        "narHash": "sha256-oPXCU/SSUokcGaJREHibG1CBX3+s/W7orDWQOZDsEeQ=",
+        "lastModified": 1785090369,
+        "narHash": "sha256-m0pDuRJG7EDo9ri+4Ksu83VsI+PlxNC9lNBfydejce4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "b5aa0fbd538984f6e3d201be0005b4463d8b09f8",
+        "rev": "624af665418d3c65d544145b4d34ad696439570e",
         "type": "github"
       },
       "original": {
@@ -1252,7 +1291,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "systems": "systems_4"
+        "systems": "systems_5"
       },
       "locked": {
         "lastModified": 1772402258,
@@ -1295,7 +1334,7 @@
     },
     "openplot": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_4",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -1362,8 +1401,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1784437769,
-        "narHash": "sha256-OKMuhKYXFWMJppjgx3r9YM/Vk3ZRxAj+AD1af77wkJg=",
+        "lastModified": 1785239492,
+        "narHash": "sha256-CSQlnFT9+jgiHkgb9JNJLCraqL5BV+9LCLzaFcFxRMU=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
@@ -1421,6 +1460,7 @@
         "caelestia-shell": "caelestia-shell",
         "chatgpt-desktop": "chatgpt-desktop",
         "claude-desktop": "claude-desktop",
+        "codex-desktop-linux": "codex-desktop-linux",
         "codexbar": "codexbar",
         "dankMaterialShell": "dankMaterialShell",
         "den": "den",
@@ -1610,7 +1650,7 @@
     "spicetify-nix": {
       "inputs": {
         "nixpkgs": "nixpkgs_6",
-        "systems": "systems_6"
+        "systems": "systems_7"
       },
       "locked": {
         "lastModified": 1773619901,
@@ -1639,7 +1679,7 @@
           "nixpkgs"
         ],
         "nur": "nur",
-        "systems": "systems_7",
+        "systems": "systems_8",
         "tinted-foot": "tinted-foot",
         "tinted-kitty": "tinted-kitty",
         "tinted-schemes": "tinted-schemes",
@@ -1661,6 +1701,21 @@
       }
     },
     "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_10": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -1906,8 +1961,8 @@
         "tuxedo-src": "tuxedo-src"
       },
       "locked": {
-        "lastModified": 1784259221,
-        "narHash": "sha256-DnMBPGgDl1+XB+/o1Xm+2PM9C0mGiHhDu/FgCNxCXJ8=",
+        "lastModified": 1784698426,
+        "narHash": "sha256-KxuozJM8+P3rgDs1CY1Pg80cw4Boxhy1gaoJlyHrfns=",
         "path": "/home/phil_oh/Projects/Creations/Tuxedo-Nix",
         "type": "path"
       },
@@ -1936,7 +1991,7 @@
     "vicinae": {
       "inputs": {
         "nixpkgs": "nixpkgs_7",
-        "systems": "systems_8"
+        "systems": "systems_9"
       },
       "locked": {
         "lastModified": 1777756118,
@@ -1956,7 +2011,7 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": "nixpkgs_8",
-        "systems": "systems_9",
+        "systems": "systems_10",
         "vicinae": "vicinae_2"
       },
       "locked": {

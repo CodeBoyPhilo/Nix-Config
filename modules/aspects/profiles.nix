@@ -123,6 +123,7 @@
       den.aspects.obsidian
       den.aspects.gadgets
       den.aspects.openwhispr
+      den.aspects.codex-desktop
       den.aspects.steam
       den.aspects.spotify
       den.aspects.tidal

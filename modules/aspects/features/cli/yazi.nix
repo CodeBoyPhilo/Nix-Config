@@ -214,6 +214,38 @@ in
                 run = "cd sftp://gadi-dm//scratch/tu00/pw0345/";
                 desc = "Go to Gadi scratch";
               }
+              {
+                on = [
+                  "g"
+                  "1"
+                ];
+                run = "cd sftp://v1/";
+                desc = "Go to vast 1";
+              }
+              {
+                on = [
+                  "g"
+                  "2"
+                ];
+                run = "cd sftp://v2/";
+                desc = "Go to vast 2";
+              }
+              {
+                on = [
+                  "g"
+                  "3"
+                ];
+                run = "cd sftp://v3/";
+                desc = "Go to vast 3";
+              }
+              {
+                on = [
+                  "g"
+                  "4"
+                ];
+                run = "cd sftp://v4/";
+                desc = "Go to vast 4";
+              }
             ];
           };
         };
