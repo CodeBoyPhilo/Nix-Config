@@ -1498,6 +1498,7 @@
         "tuxedo": "tuxedo",
         "vicinae": "vicinae",
         "vicinae-extensions": "vicinae-extensions",
+        "work-louder-input": "work-louder-input",
         "zen-browser": "zen-browser"
       }
     },
@@ -1603,8 +1604,8 @@
         "sine-store": "sine-store"
       },
       "locked": {
-        "lastModified": 1782465565,
-        "narHash": "sha256-O2i/v5b034OKmVQLZbXP2/9MhovTBHsYa3H6JGBrBlA=",
+        "lastModified": 1784438303,
+        "narHash": "sha256-CMdt+Cpu3bh4FoT58HtFlcNFSxCi+UXscMpJ1MLmGVQ=",
         "path": "/home/phil_oh/Projects/Creations/Sine-Nix",
         "type": "path"
       },
@@ -2051,6 +2052,23 @@
         "owner": "vicinaehq",
         "repo": "vicinae",
         "type": "github"
+      }
+    },
+    "work-louder-input": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785330501,
+        "narHash": "sha256-tvnA7A/8+rI51AQCAU9gJyhXWUErF6lLES7bhU5mNrI=",
+        "path": "/home/phil_oh/Projects/Creations/Work-Louder-Input",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/phil_oh/Projects/Creations/Work-Louder-Input",
+        "type": "path"
       }
     },
     "xwayland-satellite-stable": {

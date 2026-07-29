@@ -140,6 +140,10 @@
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    work-louder-input = {
+      url = "path:/home/phil_oh/Projects/Creations/Work-Louder-Input";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     claude-desktop = {
       url = "path:/home/phil_oh/Projects/Creations/Claude";
       inputs.nixpkgs.follows = "nixpkgs";

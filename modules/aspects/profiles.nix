@@ -2,7 +2,12 @@
 {
   den.aspects = {
     codexbar.homeManager =
-      { inputs, hostname, pkgs, ... }:
+      {
+        inputs,
+        hostname,
+        pkgs,
+        ...
+      }:
       if hostname == "lanix" then
         {
           home.packages = [
@@ -124,6 +129,7 @@
       den.aspects.gadgets
       den.aspects.openwhispr
       den.aspects.codex-desktop
+      den.aspects.work-louder-input
       den.aspects.steam
       den.aspects.spotify
       den.aspects.tidal
