@@ -8,9 +8,13 @@
 
     programs.jujutsu = {
       enable = true;
-      settings.user = {
-        name = "Philo Wu";
-        email = "philo.wu@codeboyphilo.ai";
+      settings = {
+        user = {
+          name = "Philo Wu";
+          email = "philo.wu@codeboyphilo.ai";
+        };
+
+        git."private-commits" = ''files(root-glob:"docs/*/response.md")'';
       };
     };
 
