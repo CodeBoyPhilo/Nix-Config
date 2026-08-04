@@ -7,9 +7,9 @@ key_file = "~/.ssh/id_ed25519"
 
 [services.v1]
 type = "sftp"
-host = "159.48.242.12"
+host = "80.188.223.202"
 user = "root"
-port = 50024
+port = 18189
 key_file = "~/.ssh/id_ed25519"
 
 [services.v2]

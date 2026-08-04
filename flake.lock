@@ -227,8 +227,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1784698426,
-        "narHash": "sha256-9/kUGGbqaVlHJQiEqPgZojGduUYwFeEEDldFsPct1qE=",
+        "lastModified": 1785829888,
+        "narHash": "sha256-U8kMPiY+nuWQQI5IyEXbt8NNNYviwMr/AMIp6d2Qblc=",
         "path": "/home/phil_oh/Projects/Creations/ChatGPT",
         "type": "path"
       },
@@ -1499,8 +1499,8 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1785688045,
-        "narHash": "sha256-ns+ZucH+ZB+ew4aB/+PA4mdvN/5pmYgWl6Xzp4vQ8zA=",
+        "lastModified": 1785752555,
+        "narHash": "sha256-4HQVt/4aTFxR3gFyraoZMMl3/8xK9AwpGWZ0qahkjE4=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },

@@ -99,6 +99,7 @@
     # NixOS OS-level modules from features/os/nixos.
     nixos-system.includes = [
       den.aspects.nixos-hardware
+      den.aspects.codex-micro-access
       den.aspects.nixos-base
       den.aspects.bluetooth
       den.aspects.bootloader

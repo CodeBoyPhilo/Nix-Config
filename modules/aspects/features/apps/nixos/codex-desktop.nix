@@ -14,7 +14,7 @@
         programs.codexDesktopLinux = {
           enable = true;
           cliPackage = pkgs.codex;
-          linuxFeatures = [ "codex-micro" ];
+          linuxFeatures = [ "frameless-titlebar" ];
         };
       }
     else
