@@ -30,7 +30,8 @@ in
         };
         shellAliases = {
           c = "clear";
-					h = "hunk show";
+          h = "hunk show";
+          pi = "pix";
         };
         interactiveShellInit = ''
                     fish_config theme choose --color-theme=dark "maple-dark"
