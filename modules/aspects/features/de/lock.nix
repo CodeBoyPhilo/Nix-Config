@@ -16,7 +16,8 @@
       fg = "/home/phil_oh/Pictures/Wallpapers/nature-no-bg.png";
       stylix-colors = config.lib.stylix.colors;
       hex2rgb = inputs.nix-colors.lib.conversions.hexToRGBString;
-      lockCommand = "${lib.getExe pkgs.hyprlock} --immediate";
+      # Hyprlock grace unlocks on keyboard input or pointer movement (>5 px).
+      lockCommand = "${lib.getExe pkgs.hyprlock} --immediate --grace 2147483647";
 
     in
     {
@@ -32,7 +33,6 @@
           settings = {
             general = {
               disable_loading_bar = true;
-              grace = 0;
               hide_cursor = true;
               no_fade_in = true;
               no_fade_out = true;
@@ -87,7 +87,7 @@
                 dots_spacing = 0.35;
                 dots_center = true;
                 fade_on_empty = false;
-                placeholder_text = ''<span foreground="##${stylix-colors.base05}">Enter Password...</span>'';
+                placeholder_text = ''<span foreground="##${stylix-colors.base05}">Move mouse or press any key</span>'';
                 fail_text = ''<span foreground="##${stylix-colors.base0E}">󰀧</span>  <i>$FAIL</i> <span foreground="##${stylix-colors.base0E}"><b>($ATTEMPTS)</b></span>'';
                 fail_timeout = 3000;
                 fail_transition = 500;
