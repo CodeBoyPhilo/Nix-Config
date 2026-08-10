@@ -46,6 +46,7 @@
       den.aspects.duf
       den.aspects.fastfetch
       den.aspects.gittype
+      den.aspects.witr
       den.aspects.glow
       den.aspects.gping
       den.aspects.llama-cpp
