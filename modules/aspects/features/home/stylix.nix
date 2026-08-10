@@ -8,6 +8,9 @@
       ...
     }:
     let
+      fairycoreFairycatCursor =
+        pkgs.callPackage ../../../../resources/cursors/fairycore-fairycat-bibata.nix { };
+
       presets = {
         catppuccin-mocha = {
           base00 = "1e1e2e"; # #1e1e2e base
@@ -38,9 +41,9 @@
         autoEnable = false;
         polarity = "dark";
         cursor = {
-          package = pkgs.bibata-cursors;
-          name = "Bibata-Modern-Ice";
-          size = 24;
+          package = fairycoreFairycatCursor;
+          name = fairycoreFairycatCursor.themeName;
+          size = 42;
         };
         base16Scheme = presets.catppuccin-mocha;
       };
