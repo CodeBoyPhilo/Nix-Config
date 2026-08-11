@@ -19,6 +19,7 @@
       };
     in
     final: prev: {
+      atuin = pkgs-latest.atuin;
       opencode = pkgs-latest.opencode;
       opencode-desktop = pkgs-latest.opencode-desktop;
       codex = pkgs-latest.codex;

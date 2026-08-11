@@ -28,6 +28,7 @@
       den.aspects.zsh
       den.aspects.fonts
       den.aspects.wallpapers
+      den.aspects.atuin
       den.aspects.btop
       den.aspects.direnv
       den.aspects.fd

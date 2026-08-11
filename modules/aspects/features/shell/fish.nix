@@ -60,6 +60,8 @@ in
                     end
         '';
         shellInit = ''
+          set --global fish_key_bindings fish_vi_key_bindings
+
           ${
             if hostname != "vm" then
               ''
@@ -74,7 +76,8 @@ in
           }
         '';
         shellInitLast = ''
-          set --global fish_key_bindings fish_vi_key_bindings
+          # Atuin 18.18.1 only binds its AI shortcut in Fish's default map.
+          bind --mode insert "?" _atuin_ai_question_mark
         '';
         plugins = [
           {
