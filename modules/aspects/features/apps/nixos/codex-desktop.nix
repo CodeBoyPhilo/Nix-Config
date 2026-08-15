@@ -9,13 +9,9 @@
     }:
     if hostname == "lanix" then
       {
-        imports = [ inputs.codex-desktop-linux.nixosModules.default ];
-
-        programs.codexDesktopLinux = {
-          enable = true;
-          cliPackage = pkgs.codex;
-          linuxFeatures = [ "frameless-titlebar" ];
-        };
+        environment.systemPackages = [
+          inputs.codex-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
       }
     else
       { };

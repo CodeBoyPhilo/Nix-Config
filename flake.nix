@@ -136,8 +136,8 @@
       url = "path:/home/phil_oh/Projects/Creations/ChatGPT";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    codex-desktop-linux = {
-      url = "github:ilysenko/codex-desktop-linux";
+    codex-desktop = {
+      url = "path:/home/phil_oh/Projects/Creations/Codex-Desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     work-louder-input = {
