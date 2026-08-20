@@ -115,7 +115,7 @@
     };
     openplot = {
       url = "github:phira-ai/OpenPlot";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-prev";
     };
     openwhispr = {
       url = "github:OpenWhispr/openwhispr";
@@ -134,6 +134,10 @@
     };
     chatgpt-desktop = {
       url = "path:/home/phil_oh/Projects/Creations/ChatGPT";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    localbg = {
+      url = "path:/home/phil_oh/Projects/Creations/LocalBG";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     codex-desktop = {

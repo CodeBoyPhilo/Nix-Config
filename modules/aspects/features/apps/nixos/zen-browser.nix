@@ -20,10 +20,18 @@
       zenProfilePath = ".zen/waupnak9.default";
 
       zenUserChromeCss = pkgs.writeText "zen-userChrome.css" ''
-        /* Local Zen UI overrides. */
+        /* Local Zen UI overrides loaded after Nebula. */
+        @import url("nebula/chrome.css");
 
-        .tab-text.tab-label {
+        zen-workspace {
           color: rgba(255, 255, 255, 1) !important;
+          --tab-selected-textcolor: rgba(255, 255, 255, 1) !important;
+        }
+
+        .tabbrowser-tab .tab-label {
+          color: rgba(255, 255, 255, 1) !important;
+          display: block !important;
+          opacity: 1 !important;
         }
 
         .zen-current-workspace-indicator-name {
@@ -63,6 +71,7 @@
       prefs = {
         "layout.css.devPixelsPerPx" = "1.5";
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "zen.widget.linux.transparency" = true;
       };
 
       extensions = [
@@ -119,18 +128,21 @@
       };
 
       system.activationScripts.zenUserChrome = {
-        deps = [ "users" ];
+        deps = [
+          "users"
+          "sineProfile"
+        ];
         text = ''
           target=${lib.escapeShellArg "/home/${username}/${zenProfilePath}"}
-          install -d -m 0755 -o ${lib.escapeShellArg username} -g users "$target/chrome"
-          install -m 0644 -o ${lib.escapeShellArg username} -g users ${zenUserChromeCss} "$target/chrome/userChrome.css"
+          rm -f "$target/chrome/userChrome.css"
+          install -m 0644 -o ${lib.escapeShellArg username} -g users ${zenUserChromeCss} "$target/chrome/sine-mods/Nebula/userChrome.css"
 
           if [ -f "$target/user.js" ] && cmp -s "$target/user.js" ${zenLegacyUserJs}; then
             rm -f "$target/user.js"
             echo "Removed old imperative Zen user.js"
           fi
 
-          echo "Installed Zen userChrome.css at $target/chrome/userChrome.css"
+          echo "Installed Zen overrides after Nebula"
         '';
       };
     };

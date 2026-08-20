@@ -15,6 +15,7 @@ in
 
           programs.opencode = {
             enable = true;
+            tui.theme = "maple";
             settings = {
               "$schema" = "https://opencode.ai/config.json";
               default_agent = "plan";
@@ -23,7 +24,6 @@ in
                 bash = "allow";
                 edit = "allow";
               };
-              theme = "maple";
               mcp = {
                 context7 = {
                   type = "remote";
@@ -69,13 +69,13 @@ in
       {
           programs.opencode = {
             enable = true;
+            tui.theme = "catppuccin";
             settings = {
               permission = {
                 "*" = "allow";
                 bash = "ask";
                 edit = "ask";
               };
-              theme = "catppuccin";
             };
           };
       }

@@ -17,7 +17,7 @@
       stylix-colors = config.lib.stylix.colors;
       hex2rgb = inputs.nix-colors.lib.conversions.hexToRGBString;
       # Hyprlock grace unlocks on keyboard input or pointer movement (>5 px).
-      lockCommand = "${lib.getExe pkgs.hyprlock} --immediate --grace 2147483647";
+      lockCommand = "${lib.getExe pkgs.hyprlock} --grace 2147483647";
 
     in
     {

@@ -7,7 +7,18 @@
     ];
   };
 
-  den.aspects.wechat.nixos = { lib, pkgs, ... }: {
-    environment.systemPackages = [ pkgs.wechat ];
+  den.aspects.wechat.nixos = { pkgs, ... }: {
+    environment.systemPackages = [
+      (pkgs.symlinkJoin {
+        name = "wechat-${pkgs.wechat.version}";
+        paths = [ pkgs.wechat ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/wechat \
+            --set LANG zh_CN.UTF-8 \
+            --set LC_ALL zh_CN.UTF-8
+        '';
+      })
+    ];
   };
 }

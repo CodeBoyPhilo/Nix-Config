@@ -1,33 +1,28 @@
-[services.gadi-dm]
-type = "sftp"
+[sftp.gadi-dm]
 host = "gadi-dm.nci.org.au"
 user = "pw0345"
 port = 22
 key_file = "~/.ssh/id_ed25519"
 
-[services.v1]
-type = "sftp"
+[sftp.v1]
 host = "80.188.223.202"
 user = "root"
 port = 18189
 key_file = "~/.ssh/id_ed25519"
 
-[services.v2]
-type = "sftp"
+[sftp.v2]
 host = "159.48.242.6"
 user = "root"
 port = 42163
 key_file = "~/.ssh/id_ed25519"
 
-[services.v3]
-type = "sftp"
+[sftp.v3]
 host = "67.182.226.160"
 user = "root"
 port = 17651
 key_file = "~/.ssh/id_ed25519"
 
-[services.v4]
-type = "sftp"
+[sftp.v4]
 host = "159.48.242.5"
 user = "root"
 port = 56437

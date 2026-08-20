@@ -19,6 +19,15 @@
       };
     in
     final: prev: {
+      cudaPackages = prev.cudaPackages_12_8;
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_: pythonPrev: {
+          # ponytail: temporary Nixpkgs regression; remove when 0.34.2 docs snapshots pass.
+          inline-snapshot = pythonPrev.inline-snapshot.overridePythonAttrs (old: {
+            disabledTestPaths = (old.disabledTestPaths or [ ]) ++ [ "tests/test_docs.py" ];
+          });
+        })
+      ];
       atuin = pkgs-latest.atuin;
       opencode = pkgs-latest.opencode;
       opencode-desktop = pkgs-latest.opencode-desktop;

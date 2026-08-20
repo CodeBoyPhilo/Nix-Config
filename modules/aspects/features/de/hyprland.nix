@@ -232,7 +232,6 @@
                     ];
                   };
                   dwindle = {
-                    pseudotile = true;
                     preserve_split = true;
                   };
                   scrolling = {
@@ -294,7 +293,7 @@
                     "$mainMod, V, togglefloating," # TODO: change this
                     # "$mainMod, space, global, caelestia:launcher"
                     "$mainMod, P, pseudo,"
-                    "$mainMod, S, togglesplit,"
+                    "$mainMod, S, layoutmsg, togglesplit"
 
                     "$mainMod, f, fullscreen,1"
                     "$mainMod SHIFT, f, fullscreen,0"
@@ -797,7 +796,6 @@
                     ];
                   };
                   dwindle = {
-                    pseudotile = true;
                     preserve_split = true;
                   };
                   misc = {
@@ -855,7 +853,7 @@
                     "$mainMod, V, togglefloating," # TODO: change this
                     # "$mainMod, space, global, caelestia:launcher"
                     "$mainMod, P, pseudo,"
-                    "$mainMod, S, togglesplit,"
+                    "$mainMod, S, layoutmsg, togglesplit"
 
                     "$mainMod, f, fullscreen,1"
                     "$mainMod SHIFT, f, fullscreen,0"

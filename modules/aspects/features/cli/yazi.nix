@@ -33,7 +33,7 @@ in
             end
 
             local function selected_sftp_urls(tab)
-            	if #tab.selected == 0 and not tab.mode.is_visual then
+            	if #tab.selected == 0 and tab.mode.is_normal then
             		return nil
             	end
 
@@ -134,7 +134,7 @@ in
           };
           edit = [
             {
-              run = "${pkgs.neovim}/bin/nvim \"$@\"";
+              run = "${pkgs.neovim}/bin/nvim %s";
               block = true;
             }
           ];
@@ -149,7 +149,7 @@ in
           opener = {
             satty = [
               {
-                run = ''satty --filename "$@"'';
+                run = "satty --filename %s1";
                 orphan = true;
                 block = false;
               }

@@ -12,7 +12,7 @@
       imports = lib.optionals (hostname == "lanix" || hostname == "lenix") [
         inputs.vicinae.homeManagerModules.default
         {
-          services.vicinae = {
+          programs.vicinae = {
             enable = true;
 
             systemd = {
@@ -20,6 +20,7 @@
               autoStart = true;
               target = "graphical-session.target";
               environment = {
+                GSETTINGS_SCHEMA_DIR = "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
                 QT_QPA_PLATFORM = "wayland";
               };
             };
