@@ -358,10 +358,10 @@
 
                     ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05+"
                     ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05-"
-                    ", XF86AudioNext, exec, playerctl next"
-                    ", XF86AudioPrev, exec, playerctl previous"
-                    ", XF86AudioPlay, exec, playerctl play-pause"
-                    ", XF86AudioStop, exec, playerctl play-pause"
+                    ", XF86AudioNext, exec, playerctl --player=playerctld next"
+                    ", XF86AudioPrev, exec, playerctl --player=playerctld previous"
+                    ", XF86AudioPlay, exec, playerctl --player=playerctld play-pause"
+                    ", XF86AudioStop, exec, playerctl --player=playerctld play-pause"
                     ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_SINK@ toggle"
                   ];
                   bindm = [

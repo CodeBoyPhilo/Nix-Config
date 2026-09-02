@@ -24,14 +24,18 @@
 
     homeManager =
       {
+        config,
         hostname,
         inputs,
+        lib,
         ...
       }:
       if hostname == "lanix" then
         {
           imports = [ inputs.handy.homeManagerModules.default ];
           services.handy.enable = true;
+          systemd.user.services.handy.Service.ExecStart =
+            lib.mkForce "${config.services.handy.package}/bin/handy --start-hidden";
         }
       else
         { };
