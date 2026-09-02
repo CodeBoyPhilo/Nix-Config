@@ -202,11 +202,6 @@ in
                 desc = "Open remote files via internal download";
               }
               {
-                on = [ "<Enter>" ];
-                run = "plugin remote-open";
-                desc = "Open remote files via internal download";
-              }
-              {
                 on = [
                   "g"
                   "s"
