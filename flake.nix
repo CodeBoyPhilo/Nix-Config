@@ -49,10 +49,7 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    blink-cmp = {
-      url = "github:saghen/blink.cmp";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    blink-cmp.url = "github:saghen/blink.cmp/v1";
     my-nixvim-config = {
       url = "github:codeboyphilo/nixvim-config";
       # # url = "path:/Users/phil_oh/.config/nixvim";
