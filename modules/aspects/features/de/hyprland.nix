@@ -268,8 +268,8 @@
                     # Launcher keybind
                     "$mainMod, space, exec, vicinae toggle"
 
-                    # OpenWhispr keybind. Managed here because OpenWhispr runtime Hyprland bind dies on hyprctl reload.
-                    "CTRL SHIFT, grave, exec, ${pkgs.dbus}/bin/dbus-send --session --type=method_call --dest=com.openwhispr.App /com/openwhispr/App com.openwhispr.App.Toggle"
+                    # Handy uses a compositor-managed shortcut because its Tauri shortcut is unreliable on Wayland.
+                    "CTRL ALT, SPACE, exec, handy --toggle-transcription"
 
                     # DMS keybinds
                     "$mainMod SHIFT, V, exec, dms ipc call clipboard toggle"

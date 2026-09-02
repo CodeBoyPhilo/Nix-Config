@@ -87,6 +87,7 @@
       den.aspects.chatgpt
       den.aspects.claude-desktop
       den.aspects.hyprland
+      den.aspects.handy
       den.aspects.mangowm
       den.aspects.niri
     ];
@@ -130,7 +131,7 @@
       den.aspects.libreoffice
       den.aspects.obsidian
       den.aspects.gadgets
-      den.aspects.openwhispr
+      den.aspects.handy
       den.aspects.codex-desktop
       den.aspects.work-louder-input
       den.aspects.steam
