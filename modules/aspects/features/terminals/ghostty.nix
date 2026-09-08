@@ -45,7 +45,7 @@ in
             font-size = if isLanix then 18 else 13;
             background-opacity = 0.8;
             background-blur = 64;
-            theme = "custom";
+            theme = if isLanix then "rose-pine-moon" else "custom";
             cursor-style = "block";
             cursor-style-blink = false;
             custom-shader = "~/.config/ghostty/shaders/cursor_warp.glsl";
@@ -70,6 +70,32 @@ in
               ];
           };
           themes = {
+            rose-pine-moon = {
+              background = "#232136";
+              foreground = "#e0def4";
+              cursor-color = "#e0def4";
+              cursor-text = "#232136";
+              selection-background = "#44415a";
+              selection-foreground = "#e0def4";
+              palette = [
+                "0=#393552"
+                "1=#eb6f92"
+                "2=#3e8fb0"
+                "3=#f6c177"
+                "4=#9ccfd8"
+                "5=#c4a7e7"
+                "6=#ea9a97"
+                "7=#e0def4"
+                "8=#6e6a86"
+                "9=#eb6f92"
+                "10=#3e8fb0"
+                "11=#f6c177"
+                "12=#9ccfd8"
+                "13=#c4a7e7"
+                "14=#ea9a97"
+                "15=#e0def4"
+              ];
+            };
             custom =
               if isLanix then
                 {

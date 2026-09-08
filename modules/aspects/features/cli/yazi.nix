@@ -6,6 +6,7 @@ in
   den.aspects.yazi.homeManager =
     {
       config,
+      hostname,
       pkgs,
       ...
     }:
@@ -17,8 +18,21 @@ in
       stylix.targets.yazi.enable = false;
 
       home.file = {
-        ".config/yazi/theme.toml" = {
-          source = resources + "/yazi/catppuccin-mocha-blue.toml";
+        ".config/yazi/theme.toml" =
+          if hostname == "lanix" then
+            {
+              text = ''
+                [flavor]
+                dark = "rose-pine-moon"
+              '';
+            }
+          else
+            {
+              source = resources + "/yazi/catppuccin-mocha-blue.toml";
+            };
+        ".config/yazi/flavors/rose-pine-moon.yazi" = {
+          source = resources + "/yazi/flavors/rose-pine-moon.yazi";
+          recursive = true;
         };
         ".config/yazi/Catppuccin-Mocha.tmTheme" = {
           source = resources + "/yazi/Catppuccin-Mocha.tmTheme";

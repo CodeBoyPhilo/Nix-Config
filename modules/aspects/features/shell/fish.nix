@@ -34,7 +34,12 @@ in
           pi = "pix";
         };
         interactiveShellInit = ''
-                    fish_config theme choose --color-theme=dark "maple-dark"
+                    ${
+                      if hostname == "lanix" then
+                        ''fish_config theme choose "rose-pine-moon"''
+                      else
+                        ''fish_config theme choose --color-theme=dark "maple-dark"''
+                    }
 
                     function fish_greeting
                     	if set -q NVIM

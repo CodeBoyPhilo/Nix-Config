@@ -3,12 +3,36 @@
   den.aspects.starship.homeManager =
     {
       config,
+      hostname,
       pkgs,
       lib,
       ...
     }:
     let
-      stylix-colors = config.lib.stylix.colors.withHashtag;
+      useMaple = hostname != "lanix";
+      stylix = config.lib.stylix.colors.withHashtag;
+      paletteName = if useMaple then "maple" else "stylix";
+      colors =
+        if useMaple then
+          {
+            overlay = "#44444b";
+            love = "#edabab";
+            gold = "#eecfa0";
+            rose = "#f0c0a8";
+            pine = "#8fc7ff";
+            foam = "#a1e8e5";
+            iris = "#d2ccff";
+          }
+        else
+          {
+            overlay = stylix.base02;
+            love = stylix.base08;
+            gold = stylix.base09;
+            rose = stylix.base0A;
+            pine = stylix.base0B;
+            foam = stylix.base0C;
+            iris = stylix.base0D;
+          };
     in
     {
       home.packages = with pkgs; [
@@ -23,6 +47,8 @@
         enableTransience = true;
         settings = {
           add_newline = true;
+          palette = paletteName;
+          palettes.${paletteName} = colors;
           format = lib.concatStrings [
             "$directory"
             "$\{custom.git_branch\}"
@@ -42,10 +68,8 @@
           ];
 
           directory = {
-            # style = "bold fg:${stylix-colors.base04}";
-            # repo_root_style = "bold fg:${stylix-colors.base08}";
-            style = "bold fg:#64748b";
-            repo_root_style = "bold fg:#b8d7f9";
+            style = "bold fg:pine";
+            repo_root_style = "bold fg:pine";
             format = "[$path ]($style)";
             truncation_length = 3;
             truncation_symbol = ".../";
@@ -54,16 +78,14 @@
           };
 
           git_branch = {
-            # style = "bold fg:${stylix-colors.base04}";
-            style = "bold fg:#64748b";
+            style = "bold fg:foam";
             symbol = " ";
             format = "[$symbol$branch]($style)";
             disabled = true;
           };
 
           git_status = {
-            # style = "bold fg:${stylix-colors.base0A}";
-            style = "bold fg:#89cdca";
+            style = "bold fg:love";
             modified = "M";
             deleted = "D";
             format = "([$all_status$ahead_behind]($style) )";
@@ -71,16 +93,14 @@
 
           os = {
             format = "[($name) ]($style)";
-            # style = "bold ${stylix-colors.base09}";
-            style = "bold #a1e8e5";
+            style = "bold iris";
             disabled = false;
           };
 
           hostname = {
             ssh_only = false;
             format = "[$hostname]($style) ";
-            # style = "bold italic ${stylix-colors.base07}";
-            style = "bold italic #8fc7ff";
+            style = "bold italic iris";
             aliases = {
               "PhiloWu-M1MacBookPro" = "m1-mbp";
             };
@@ -89,8 +109,7 @@
 
           cmd_duration = {
             min_time = 500;
-            # style = "fg:${stylix-colors.base02}";
-            style = "fg:#44444b";
+            style = "fg:overlay";
             format = " [ $duration]($style)";
             show_notifications = false;
           };
@@ -98,15 +117,13 @@
           fill.symbol = " ";
 
           conda = {
-            # style = "${stylix-colors.base07}";
-            style = "#8fc7ff";
+            style = "pine";
             symbol = "";
             format = "[$environment ]($style)";
           };
 
           python = {
-            # style = "${stylix-colors.base06}";
-            style = "#d2ccff";
+            style = "pine";
             symbol = "";
             version_format = "$major.$minor";
             format = "[($virtualenv) ]($style)";
@@ -118,24 +135,21 @@
 
           nix_shell = {
             disabled = false;
-            # impure_msg = "[ ](bold ${stylix-colors.base06})";
-            impure_msg = "[ ](bold #d2ccff)";
-            pure_msg = "[ ](bold ${stylix-colors.base0B})";
-            unknown_msg = "[ ](bold ${stylix-colors.base0C})";
+            impure_msg = "[ ](bold pine)";
+            pure_msg = "[ ](bold pine)";
+            unknown_msg = "[ ](bold foam)";
             format = "$state";
           };
 
           custom = {
             activated_python = {
-              # style = "${stylix-colors.base06}";
-              style = "#d2ccff";
+              style = "pine";
               when = "command -v python >/dev/null 2>&1";
               symbol = " ";
               format = "[$symbol]($style)";
             };
             sudo_session = {
-              # style = "${stylix-colors.base06}";
-              style = "#d2ccff";
+              style = "love";
               when = ''test "$EUID" -eq 0'';
               # command = "echo 󰌾 ";
               symbol = "󰌾 ";
@@ -145,7 +159,7 @@
               when = true;
               command = "jj root >/dev/null 2>&1 || starship module git_branch | sed 's/\\x1b\\[[0-9;]*m//g'";
               description = "Only show git_branch if we're not in a jj repo";
-              style = "bold fg:#64748b";
+              style = "bold fg:foam";
             };
             jj_bookmark = {
               ignore_timeout = true;
@@ -159,28 +173,19 @@
                 ' | sed 's/\\x1b\\[[0-9;]*m//g'
                 				'';
               symbol = " ";
-              # style = "bold fg:${stylix-colors.base04}";
-              style = "bold fg:#64748b";
+              style = "bold fg:foam";
               format = "[$symbol$output ]($style)";
             };
 
           };
 
           character = {
-            # success_symbol = "[❯](bold ${stylix-colors.base06})";
-            # success_symbol = "[󰊠 ](bold ${stylix-colors.base06})";
-            success_symbol = "[󰊠 ](bold #d2ccff)";
-            # error_symbol = "[❯](bold ${stylix-colors.base0F})";
-            # error_symbol = "[󰧵 ](bold ${stylix-colors.base0E})";
-            error_symbol = "[󰧵 ](bold #edabab )";
-            # vimcmd_symbol = "[󱙝 ](bold ${stylix-colors.base06})";
-            vimcmd_symbol = "[󱙝 ](bold #d2ccff)";
-            # vimcmd_replace_symbol = "[󱙝 ](bold ${stylix-colors.base0F})";
-            vimcmd_replace_symbol = "[󱙝 ](bold #f0c0a8)";
-            # vimcmd_replace_one_symbol = "[󱙝 ](bold ${stylix-colors.base0F})";
-            vimcmd_replace_one_symbol = "[󱙝 ](bold #f0c0a8)";
-            # vimcmd_visual_symbol = "[󱙝 ](bold ${stylix-colors.base0C})";
-            vimcmd_visual_symbol = "[󱙝 ](bold #eecfa0)";
+            success_symbol = "[󰊠 ](bold iris)";
+            error_symbol = "[󰧵 ](bold love)";
+            vimcmd_symbol = "[󱙝 ](bold iris)";
+            vimcmd_replace_symbol = "[󱙝 ](bold rose)";
+            vimcmd_replace_one_symbol = "[󱙝 ](bold rose)";
+            vimcmd_visual_symbol = "[󱙝 ](bold gold)";
           };
 
           line_break.disabled = false;

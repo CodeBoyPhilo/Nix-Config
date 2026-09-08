@@ -4,14 +4,14 @@ let
 in
 {
   den.aspects.tv.homeManager =
-    { pkgs, ... }:
+    { hostname, pkgs, ... }:
     {
       programs.television = {
         enable = true;
         enableFishIntegration = true;
         settings = {
           ui = {
-            theme = "maple";
+            theme = if hostname == "lanix" then "rose-pine-moon" else "maple";
             input_bar = {
               position = "bottom";
               prompt = "󰊠";

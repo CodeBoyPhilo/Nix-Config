@@ -1,7 +1,7 @@
 { ... }:
 {
   den.aspects.hunk.homeManager =
-    { inputs, ... }:
+    { hostname, inputs, ... }:
     {
       imports = [
         inputs.hunk.homeManagerModules.default
@@ -10,7 +10,7 @@
             enable = true;
             enableGitIntegration = true;
             settings = {
-              theme = "catppuccin-mocha";
+              theme = if hostname == "lanix" then "rose-pine-moon" else "catppuccin-mocha";
               hunk_headers = false;
               mode = "auto";
               line_numbers = true;
