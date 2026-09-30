@@ -6,8 +6,9 @@ fish_color_keyword 9ccfd8
 fish_color_quote f6c177
 fish_color_redirection 3e8fb0
 fish_color_end 908caa
-fish_color_error eb6f92
-fish_color_param ea9a97
+fish_color_error eb6f92 --bold
+fish_color_param e0def4
+fish_color_option 9ccfd8
 fish_color_comment 908caa
 # fish_color_match --background=brblue
 fish_color_selection --reverse
