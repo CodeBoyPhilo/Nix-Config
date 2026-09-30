@@ -9,6 +9,7 @@
 
       programs.zathura = {
         enable = true;
+        mappings.p = "toggle_single_page_mode";
         options = {
           selection-clipboard = "clipboard";
           # default-fg = "rgba(76,79,105,1)";
