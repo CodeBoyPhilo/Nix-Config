@@ -7,15 +7,14 @@
 
     homeManager =
       {
-        hostname,
         inputs,
         lib,
         pkgs,
         ...
       }:
-      lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && hostname != "lanix") {
+      lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         home.packages = [
-          inputs.chatgpt-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
         ];
       };
   };

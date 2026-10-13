@@ -132,7 +132,6 @@
       den.aspects.obsidian
       den.aspects.gadgets
       den.aspects.handy
-      den.aspects.codex-desktop
       den.aspects.work-louder-input
       den.aspects.steam
       den.aspects.spotify

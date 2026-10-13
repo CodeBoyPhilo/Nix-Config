@@ -4,10 +4,12 @@
     extra-substituters = [
       "https://nix-community.cachix.org"
       "https://vicinae.cachix.org"
+      "https://cache.numtide.com"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
   inputs = {
@@ -126,16 +128,9 @@
       url = "github:ogulcancelik/herdr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    chatgpt-desktop = {
-      url = "path:/home/phil_oh/Projects/Creations/ChatGPT";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    llm-agents.url = "github:numtide/llm-agents.nix";
     localbg = {
       url = "path:/home/phil_oh/Projects/Creations/LocalBG";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    codex-desktop = {
-      url = "path:/home/phil_oh/Projects/Creations/Codex-Desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     work-louder-input = {
