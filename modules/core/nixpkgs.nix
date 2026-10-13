@@ -35,7 +35,6 @@
       claude-code = pkgs-latest.claude-code;
       pi-coding-agent = pkgs-latest.pi-coding-agent;
       yazi = pkgs-latest.yazi;
-      bun = pkgs-latest.bun;
       wechat = pkgs-latest.wechat;
       zoom-us = pkgs-prev.zoom-us;
       _1password = pkgs-prev._1password;

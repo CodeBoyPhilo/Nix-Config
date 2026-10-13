@@ -918,11 +918,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1788145797,
-        "narHash": "sha256-nZhuKSUtaUl+MvEkeIh15BvmInQEdAO9VMtepVIfmbs=",
+        "lastModified": 1791985447,
+        "narHash": "sha256-lYDe2stSr7oql3qIT3wiaADaGit1K56H/VYA/GJEDsM=",
         "owner": "modem-dev",
         "repo": "hunk",
-        "rev": "f28ad59f219c7c629b691a5682b49cecc8a07c35",
+        "rev": "d8cd77bbfc053bedbeeb049207effcd4ba86039c",
         "type": "github"
       },
       "original": {
@@ -1776,8 +1776,8 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1791460511,
-        "narHash": "sha256-z7/zlR7cyjnXEC1XfS9YvfYTal3u2KPlUIXfxWOsNto=",
+        "lastModified": 1792031545,
+        "narHash": "sha256-fUCGC63aXEFaB6JfTG6MFR9swNE54OoCSgpar/i3WLQ=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
