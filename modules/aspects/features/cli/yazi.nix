@@ -7,15 +7,55 @@ in
     {
       config,
       hostname,
+      lib,
       pkgs,
       ...
     }:
+    let
+      pickerPath = pkgs.buildEnv {
+        name = "yazi-picker-path";
+        paths = [
+          config.programs.yazi.package
+          pkgs.coreutils
+          pkgs.gnused
+          pkgs.bash
+        ];
+        pathsToLink = [ "/bin" ];
+      };
+    in
     {
       home.packages = with pkgs; [
         yazi
       ];
 
       stylix.targets.yazi.enable = false;
+
+      assertions = lib.optional pkgs.stdenv.hostPlatform.isLinux {
+        assertion = lib.all (line: builtins.stringLength line < 200) (
+          lib.splitString "\n" config.xdg.configFile."xdg-desktop-portal-termfilechooser/config".text
+        );
+        message = "Yazi portal config lines must stay below inih's 200-byte line limit.";
+      };
+
+      xdg.configFile."xdg-desktop-portal-termfilechooser/config" =
+        lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+          text = ''
+            [filechooser]
+            cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+            env=TERMCMD=${lib.getExe config.programs.ghostty.package} --gtk-single-instance=false --class=org.yazi.picker --title=termfilechooser -e
+            # Keep lines below inih's limit; separate store paths truncate PATH.
+            env=PATH=${pickerPath}/bin:${config.home.profileDirectory}/bin:/run/current-system/sw/bin
+            default_dir=$HOME
+            create_help_file=1
+            open_mode=suggested
+            save_mode=suggested
+          '';
+          onChange = ''
+            if ${pkgs.systemd}/bin/systemctl --user is-active --quiet xdg-desktop-portal-termfilechooser.service; then
+              ${pkgs.systemd}/bin/systemctl --user restart xdg-desktop-portal-termfilechooser.service
+            fi
+          '';
+        };
 
       home.file = {
         ".config/yazi/theme.toml" =

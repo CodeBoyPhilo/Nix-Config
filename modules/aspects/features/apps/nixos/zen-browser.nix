@@ -72,6 +72,7 @@
         "layout.css.devPixelsPerPx" = "1.5";
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         "zen.widget.linux.transparency" = true;
+        "widget.use-xdg-desktop-portal.file-picker" = 1;
       };
 
       extensions = [

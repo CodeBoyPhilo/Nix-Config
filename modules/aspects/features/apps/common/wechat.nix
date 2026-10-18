@@ -16,7 +16,8 @@
         postBuild = ''
           wrapProgram $out/bin/wechat \
             --set LANG zh_CN.UTF-8 \
-            --set LC_ALL zh_CN.UTF-8
+            --set LC_ALL zh_CN.UTF-8 \
+            --set QT_QPA_PLATFORMTHEME xdgdesktopportal
         '';
       })
     ];

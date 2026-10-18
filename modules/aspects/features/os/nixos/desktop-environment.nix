@@ -28,15 +28,26 @@
 
         services.desktopManager.plasma6.enable = true;
         programs.hyprland.enable = true;
+
+        xdg.portal = {
+          enable = true;
+          extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.xdg-desktop-portal-termfilechooser
+          ];
+          config.hyprland = {
+            default = [ "hyprland" "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+          };
+        };
       };
       lanix = lib.optionalAttrs (hostname == "lanix") {
         programs.mango.enable = true;
 
         xdg.portal = {
-          enable = true;
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
           config.mango = lib.mkForce {
             default = [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
             "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
             "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
             "org.freedesktop.impl.portal.Inhibit" = [ "gtk" ];
