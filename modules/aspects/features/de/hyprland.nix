@@ -133,7 +133,7 @@
                     "fcitx5"
                     "wl-paste --watch cliphist store &"
                     "[workspace 1 silent] ghostty"
-                    "[workspace 2 silent] firefox"
+                    "[workspace 2 silent] zen"
                     # "[workspace 8 silent] wechat"
                     # "[workspace 10 silent] tidal-hifi"
                   ];
@@ -708,7 +708,7 @@
                     "wl-paste --watch cliphist store &"
                     "lxqt-policykit-agent"
                     "[workspace 1 silent] ghostty"
-                    "[workspace 2 silent] firefox"
+                    "[workspace 2 silent] zen"
                     # "[workspace 8 silent] wechat"
                     "[workspace 10 silent] tidal-hifi"
                   ];
