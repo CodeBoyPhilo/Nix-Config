@@ -14,6 +14,7 @@
         [
           source-serif
           fira
+          maple-mono.truetype
           maple-mono.NF-CN
           noto-fonts-color-emoji
           noto-fonts-monochrome-emoji

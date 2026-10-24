@@ -78,7 +78,7 @@
                   e+*|e-*)
                     active_monitor="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j | ${pkgs.jq}/bin/jq -r '.monitor // empty' 2>/dev/null || true)"
                     case "$active_monitor" in
-                      HDMI-A-4) style=slide ;;
+                      DP-6) style=slide ;;
                     esac
                     ;;
                 esac
@@ -108,16 +108,16 @@
                   "$fileManager" = "dolphin";
                   monitor = [
                     "HDMI-A-3,preferred,0x0,1"
-                    "HDMI-A-4,preferred,-1080x0,1,transform,1"
+                    "DP-6,preferred,320x-1080,1,transform,2"
                   ];
                   workspace = [
                     "1,monitor:HDMI-A-3,layout:scrolling,layoutopt:direction:right"
                     "2,monitor:HDMI-A-3"
                     "3,monitor:HDMI-A-3,default:true"
                     "4,monitor:HDMI-A-3"
-                    "5,monitor:HDMI-A-4"
-                    "6,monitor:HDMI-A-4"
-                    "7,monitor:HDMI-A-4"
+                    "5,monitor:DP-6"
+                    "6,monitor:DP-6"
+                    "7,monitor:DP-6"
                     "8,monitor:HDMI-A-3"
                     "9,monitor:HDMI-A-3"
                     "10,monitor:HDMI-A-3"
@@ -239,7 +239,7 @@
                     column_width = 0.67;
                     explicit_column_widths = "0.333, 0.5, 0.667, 1.0";
                     follow_focus = true;
-                    focus_fit_method = 0;
+                    focus_fit_method = 1;
                   };
                   misc = {
                     force_default_wallpaper = -1;
@@ -253,6 +253,7 @@
                     force_zero_scaling = true;
                   };
                   windowrule = [
+                    "float on, match:workspace 5"
                     "suppress_event maximize, match:class .*"
                     "opacity 0.8 0.8, match:class ^(com.mitchellh.ghostty)$"
                     "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace special:editor"
