@@ -68,8 +68,29 @@
             let
               stylix-colors = config.lib.stylix.colors;
               workspaceSwitch = pkgs.writeShellScript "hyprland-workspace-switch" ''
+                set -o pipefail
                 target="''${1:?workspace target required}"
                 style=slidevert
+
+                case "$target" in
+                  prev|next)
+                    direction="$target"
+                    active="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j)" || exit 1
+                    # Cycle all assigned workspaces, including empty ones, across monitors.
+                    target="$(${pkgs.hyprland}/bin/hyprctl workspacerules -j | ${pkgs.jq}/bin/jq -r \
+                      --argjson active "$active" --arg direction "$direction" '
+                        [.[] | select(.enabled != false)
+                          | .workspaceString | tonumber? | select(. > 0)] | unique as $ids
+                        | if $direction == "prev" then
+                            ([$ids[] | select(. < $active.id)] | max) // ($ids | max)
+                          else
+                            ([$ids[] | select(. > $active.id)] | min) // ($ids | min)
+                          end
+                        | . // empty
+                      ')" || exit 1
+                    [ -n "$target" ] || exit 0
+                    ;;
+                esac
 
                 case "$target" in
                   5|6|7)
@@ -300,8 +321,8 @@
                     "$mainMod SHIFT, f, fullscreen,0"
 
                     "$mainMod, h, movefocus, l"
-                    "$mainMod, j, movefocus, d"
-                    "$mainMod, k, movefocus, u"
+                    "$mainMod, j, exec, ${workspaceSwitch} next"
+                    "$mainMod, k, exec, ${workspaceSwitch} prev"
                     "$mainMod, l, movefocus, r"
                     "$mainMod, left, focusmonitor, l"
                     "$mainMod, up, focusmonitor, u"
