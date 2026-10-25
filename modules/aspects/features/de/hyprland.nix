@@ -51,75 +51,59 @@
               wayland.windowManager.hyprland = {
                 settings = {
                   bind = [
-                    "$mainMod CTRL, 4, exec, ${lib.getExe pkgs.hyprshot} --mode region --raw | ${lib.getExe pkgs.satty} --filename -"
-                    "$mainMod CTRL, 3, exec, ${lib.getExe pkgs.hyprshot} --mode window --raw | ${lib.getExe pkgs.satty} --filename -"
+                    {
+                      _args = [
+                        "ALT + CTRL + 4"
+                        (lib.generators.mkLuaInline "hl.dsp.exec_cmd(${builtins.toJSON "${lib.getExe pkgs.hyprshot} --mode region --raw | ${lib.getExe pkgs.satty} --filename -"})")
+                      ];
+                    }
+                    {
+                      _args = [
+                        "ALT + CTRL + 3"
+                        (lib.generators.mkLuaInline "hl.dsp.exec_cmd(${builtins.toJSON "${lib.getExe pkgs.hyprshot} --mode window --raw | ${lib.getExe pkgs.satty} --filename -"})")
+                      ];
+                    }
                   ];
                 };
               };
             }
           )
           (
-            {
-              config,
-              lib,
-              pkgs,
-              ...
-            }:
+            { config, lib, ... }:
             let
-              stylix-colors = config.lib.stylix.colors;
-              workspaceSwitch = pkgs.writeShellScript "hyprland-workspace-switch" ''
-                set -o pipefail
-                target="''${1:?workspace target required}"
-                style=slidevert
-
-                case "$target" in
-                  prev|next)
-                    direction="$target"
-                    active="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j)" || exit 1
-                    # Step through this monitor's assigned workspaces, including empty ones, without wrapping.
-                    target="$(${pkgs.hyprland}/bin/hyprctl workspacerules -j | ${pkgs.jq}/bin/jq -r \
-                      --argjson active "$active" --arg direction "$direction" '
-                        [.[] | select(.enabled != false and .monitor == $active.monitor)
-                          | .workspaceString | tonumber? | select(. > 0)] | unique as $ids
-                        | if $direction == "prev" then
-                            ([$ids[] | select(. < $active.id)] | max)
-                          else
-                            ([$ids[] | select(. > $active.id)] | min)
-                          end
-                        | . // empty
-                      ')" || exit 1
-                    [ -n "$target" ] || exit 0
-                    ;;
-                esac
-
-                case "$target" in
-                  5|6|7)
-                    style=slide
-                    ;;
-                  e+*|e-*)
-                    active_monitor="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j | ${pkgs.jq}/bin/jq -r '.monitor // empty' 2>/dev/null || true)"
-                    case "$active_monitor" in
-                      DP-6) style=slide ;;
-                    esac
-                    ;;
-                esac
-
-                ${pkgs.hyprland}/bin/hyprctl --batch "keyword animation workspaces, 1, 7, menu_decel, $style ; keyword animation workspaces, 1, 5, wind, $style ; dispatch workspace $target"
-              '';
-              navigate = pkgs.writeShellApplication {
-                name = "hyprland-navigate";
-                runtimeInputs = [
-                  pkgs.hyprland
-                  pkgs.jq
-                  pkgs.util-linux
+              lua = lib.generators.mkLuaInline;
+              mod = "ALT";
+              bind = keys: dispatcher: {
+                _args = [
+                  keys
+                  (lua dispatcher)
                 ];
-                text = builtins.readFile ../../../../resources/hyprland/navigate.sh;
+              };
+              exec = keys: command: bind keys "hl.dsp.exec_cmd(${builtins.toJSON command})";
+              workspaceOrder = {
+                "HDMI-A-3" = [
+                  1
+                  2
+                  3
+                  4
+                  8
+                  9
+                  10
+                ];
+                "DP-6" = [
+                  5
+                  6
+                  7
+                ];
               };
             in
             {
+              # Imported Lua also needs a reload when Home Manager replaces its store path.
+              xdg.configFile."hypr/navigation.lua".onChange = config.xdg.configFile."hypr/hyprland.lua".onChange;
+
               wayland.windowManager.hyprland = {
                 enable = true;
-                # systemd.enable = false;
+                configType = "lua";
                 systemd = {
                   variables = [ "--all" ];
                   extraCommands = lib.mkForce [
@@ -130,280 +114,575 @@
                     "systemctl --user restart xdg-desktop-portal.service || true"
                   ];
                 };
-                # package = null;
-                # portalPackage = null;
+                extraLuaFiles.navigation = ../../../../resources/hyprland/navigation.lua;
                 settings = {
-                  "$mainMod" = "ALT";
-                  "$terminal" = "ghostty";
-                  "$fileManager" = "dolphin";
-                  monitor = [
-                    "HDMI-A-3,preferred,0x0,1"
-                    "DP-6,preferred,320x-1080,1,transform,2"
-                  ];
-                  workspace = [
-                    "1,monitor:HDMI-A-3,layout:scrolling,layoutopt:direction:right"
-                    "2,monitor:HDMI-A-3"
-                    "3,monitor:HDMI-A-3,default:true"
-                    "4,monitor:HDMI-A-3"
-                    "5,monitor:DP-6"
-                    "6,monitor:DP-6"
-                    "7,monitor:DP-6"
-                    "8,monitor:HDMI-A-3"
-                    "9,monitor:HDMI-A-3"
-                    "10,monitor:HDMI-A-3"
-                    "special:editor,layout:scrolling,layoutopt:direction:right"
-                  ];
-                  exec-once = [
-                    # "waybar"
-                    # "swaync"
-                    # "hypridle"
+                  navigation._var = lua ''require("navigation")'';
+                  workspaceOrder._var = workspaceOrder;
+                  startupCommands._var = [
                     "hyprpaper"
-                    # "swww-daemon"
-                    # "swww img /home/phil_oh/Pictures/wallpapers/A.png"
                     "fcitx5"
                     "wl-paste --watch cliphist store &"
                     "[workspace 1 silent] ghostty"
                     "[workspace 2 silent] zen"
-                    # "[workspace 8 silent] wechat"
-                    # "[workspace 10 silent] tidal-hifi"
                   ];
-                  # exec = [
-                  #   "hyprctl dispatch submap global"
-                  # ];
-                  # submap = "global";
-                  input = {
-                    kb_layout = "us";
-                    follow_mouse = 1;
-                    sensitivity = 0;
-                    repeat_rate = 40;
-                    repeat_delay = 300;
-                    mouse_refocus = false;
-                  };
-                  general = {
-                    gaps_in = 5;
-                    gaps_out = 20;
-                    border_size = 3;
-                    "col.active_border" = "rgba(d2ccffff)";
-                    "col.inactive_border" = "rgba(00000000)";
-                    layout = "dwindle";
-                    allow_tearing = false;
-                    # Leave directional edges to the navigation helper, not native focus wrapping.
-                    no_focus_fallback = true;
-                  };
-                  binds = {
-                    window_direction_monitor_fallback = false;
-                    movefocus_cycles_fullscreen = false;
-                  };
-                  group = {
-                    "col.border_active" = "rgba(d2ccffff)";
-                    "col.border_inactive" = "rgba(00000000)";
-                    groupbar = {
-                      render_titles = true;
-                      font_family = "Maple Mono NF CN";
-                      font_weight_active = "bold";
-                      height = 30;
-                      font_size = 22;
-                      text_offset = 5;
-                      text_padding = 2;
-                      indicator_gap = 2;
-											indicator_height = 5;
-                      gaps_out = 6;
-                      "col.active" = "rgba(d2ccffff)";
-                      "col.inactive" = "rgba(00000000)";
+
+                  config = {
+                    input = {
+                      kb_layout = "us";
+                      follow_mouse = 1;
+                      sensitivity = 0;
+                      repeat_rate = 40;
+                      repeat_delay = 300;
+                      mouse_refocus = false;
                     };
-                  };
-                  decoration = {
-                    rounding = 18;
-                    shadow = {
-                      enabled = false;
+                    general = {
+                      gaps_in = 5;
+                      gaps_out = 20;
+                      border_size = 3;
+                      col = {
+                        active_border = "rgba(d2ccffff)";
+                        inactive_border = "rgba(00000000)";
+                      };
+                      layout = "dwindle";
+                      allow_tearing = false;
                     };
-                    blur = {
-                      enabled = true;
-                      size = 10;
-                      passes = 3;
-                      noise = 0.0117;
-                      vibrancy = 0.1696;
-                      new_optimizations = true;
+                    group = {
+                      col = {
+                        border_active = "rgba(d2ccffff)";
+                        border_inactive = "rgba(00000000)";
+                      };
+                      groupbar = {
+                        render_titles = true;
+                        font_family = "Maple Mono NF CN";
+                        font_weight_active = "bold";
+                        height = 30;
+                        font_size = 22;
+                        text_offset = 5;
+                        text_padding = 2;
+                        indicator_gap = 2;
+                        indicator_height = 5;
+                        gaps_out = 6;
+                        col = {
+                          active = "rgba(d2ccffff)";
+                          inactive = "rgba(00000000)";
+                        };
+                      };
                     };
-                    dim_inactive = false;
-                    # dim_around = 0.4;
+                    decoration = {
+                      rounding = 18;
+                      shadow.enabled = false;
+                      blur = {
+                        enabled = true;
+                        size = 10;
+                        passes = 3;
+                        noise = 0.0117;
+                        vibrancy = 0.1696;
+                        new_optimizations = true;
+                      };
+                      dim_inactive = false;
+                    };
+                    animations.enabled = true;
+                    dwindle.preserve_split = true;
+                    scrolling = {
+                      fullscreen_on_one_column = false;
+                      column_width = 0.67;
+                      explicit_column_widths = "0.333, 0.5, 0.667, 1.0";
+                      follow_focus = true;
+                      focus_fit_method = 1;
+                    };
+                    misc = {
+                      force_default_wallpaper = -1;
+                      focus_on_activate = true;
+                    };
+                    xwayland.force_zero_scaling = true;
                   };
-                  animations = {
-                    enabled = true;
-                    bezier = [
-                      "wind, 0.05, 0.9, 0.1, 1.05"
-                      "winIn, 0.1, 1.1, 0.1, 1.1"
-                      "winOut, 0.3, -0.3, 0, 1"
-                      "liner, 1, 1, 1, 1"
-                      "md3_standard, 0.2, 0, 0, 1"
-                      "md3_decel, 0.05, 0.7, 0.1, 1"
-                      "md3_accel, 0.3, 0, 0.8, 0.15"
-                      "overshot, 0.05, 0.9, 0.1, 1.1"
-                      "crazyshot, 0.1, 1.5, 0.76, 0.92 "
-                      "hyprnostretch, 0.05, 0.9, 0.1, 1.0"
-                      "menu_decel, 0.1, 1, 0, 1"
-                      "menu_accel, 0.38, 0.04, 1, 0.07"
-                      "easeInOutCirc, 0.85, 0, 0.15, 1"
-                      "easeOutCirc, 0, 0.55, 0.45, 1"
-                      "easeOutExpo, 0.16, 1, 0.3, 1"
-                      "softAcDecel, 0.26, 0.26, 0.15, 1"
-                      "md2, 0.4, 0, 0.2, 1"
+
+                  monitor = [
+                    {
+                      output = "HDMI-A-3";
+                      mode = "preferred";
+                      position = "0x0";
+                      scale = 1;
+                    }
+                    {
+                      output = "DP-6";
+                      mode = "preferred";
+                      position = "320x-1080";
+                      scale = 1;
+                      transform = 2;
+                    }
+                  ];
+                  workspace_rule =
+                    lib.concatMap
+                      (
+                        monitor:
+                        map (
+                          id:
+                          {
+                            workspace = toString id;
+                            inherit monitor;
+                            default = id == 3;
+                            animation = if monitor == "DP-6" then "slide" else "slidevert";
+                          }
+                          // lib.optionalAttrs (id == 1) {
+                            layout = "scrolling";
+                            layout_opts.direction = "right";
+                          }
+                        ) workspaceOrder.${monitor}
+                      )
+                      [
+                        "HDMI-A-3"
+                        "DP-6"
+                      ]
+                    ++ [
+                      {
+                        workspace = "special:editor";
+                        layout = "scrolling";
+                        layout_opts.direction = "right";
+                      }
                     ];
-                    animation = [
-                      "border, 1, 1, liner"
-                      "borderangle, 1, 30, liner, loop"
-                      "windows, 1, 6, wind, slide"
-                      "windowsIn, 1, 6, winIn, slide"
-                      "windowsOut, 1, 5, winOut, slide"
-                      "windowsMove, 1, 5, wind, slide"
-                      "fade, 1, 3, md3_decel"
-                      "layersIn, 1, 3, menu_decel, slide"
-                      "layersOut, 1, 1.6, menu_accel"
-                      "fadeLayersIn, 1, 2, menu_decel"
-                      "fadeLayersOut, 1, 4.5, menu_accel"
-                      "workspaces, 1, 7, menu_decel, slidevert"
-                      "workspaces, 1, 5, wind, slidevert"
-                      "specialWorkspace, 1, 3, md3_decel, slidefadevert 15%"
-                      "specialWorkspace, 1, 3, md3_decel, slidevert"
-                    ];
-                  };
-                  dwindle = {
-                    preserve_split = true;
-                  };
-                  scrolling = {
-                    fullscreen_on_one_column = false;
-                    column_width = 0.67;
-                    explicit_column_widths = "0.333, 0.5, 0.667, 1.0";
-                    follow_focus = true;
-                    focus_fit_method = 1;
-                  };
-                  misc = {
-                    force_default_wallpaper = -1;
-                    focus_on_activate = true;
-                  };
                   device = {
                     name = "epic-mouse-v1";
                     sensitivity = -0.5;
                   };
-                  xwayland = {
-                    force_zero_scaling = true;
-                  };
-                  windowrule = [
-                    "float on, match:workspace 5"
-                    "suppress_event maximize, match:class .*"
-                    "opacity 0.8 0.8, match:class ^(com.mitchellh.ghostty)$"
-                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace special:editor"
-                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 5"
-                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 6"
-                    "opacity 1.0 1.0, match:class ^(com.mitchellh.ghostty)$, match:workspace 7"
+
+                  curve =
+                    lib.mapAttrsToList
+                      (name: points: {
+                        _args = [
+                          name
+                          {
+                            type = "bezier";
+                            inherit points;
+                          }
+                        ];
+                      })
+                      {
+                        wind = [
+                          [
+                            0.05
+                            0.9
+                          ]
+                          [
+                            0.1
+                            1.05
+                          ]
+                        ];
+                        winIn = [
+                          [
+                            0.1
+                            1.1
+                          ]
+                          [
+                            0.1
+                            1.1
+                          ]
+                        ];
+                        winOut = [
+                          [
+                            0.3
+                            (-0.3)
+                          ]
+                          [
+                            0
+                            1
+                          ]
+                        ];
+                        liner = [
+                          [
+                            1
+                            1
+                          ]
+                          [
+                            1
+                            1
+                          ]
+                        ];
+                        md3_standard = [
+                          [
+                            0.2
+                            0
+                          ]
+                          [
+                            0
+                            1
+                          ]
+                        ];
+                        md3_decel = [
+                          [
+                            0.05
+                            0.7
+                          ]
+                          [
+                            0.1
+                            1
+                          ]
+                        ];
+                        md3_accel = [
+                          [
+                            0.3
+                            0
+                          ]
+                          [
+                            0.8
+                            0.15
+                          ]
+                        ];
+                        overshot = [
+                          [
+                            0.05
+                            0.9
+                          ]
+                          [
+                            0.1
+                            1.1
+                          ]
+                        ];
+                        crazyshot = [
+                          [
+                            0.1
+                            1.5
+                          ]
+                          [
+                            0.76
+                            0.92
+                          ]
+                        ];
+                        hyprnostretch = [
+                          [
+                            0.05
+                            0.9
+                          ]
+                          [
+                            0.1
+                            1.0
+                          ]
+                        ];
+                        menu_decel = [
+                          [
+                            0.1
+                            1
+                          ]
+                          [
+                            0
+                            1
+                          ]
+                        ];
+                        menu_accel = [
+                          [
+                            0.38
+                            0.04
+                          ]
+                          [
+                            1
+                            0.07
+                          ]
+                        ];
+                        easeInOutCirc = [
+                          [
+                            0.85
+                            0
+                          ]
+                          [
+                            0.15
+                            1
+                          ]
+                        ];
+                        easeOutCirc = [
+                          [
+                            0
+                            0.55
+                          ]
+                          [
+                            0.45
+                            1
+                          ]
+                        ];
+                        easeOutExpo = [
+                          [
+                            0.16
+                            1
+                          ]
+                          [
+                            0.3
+                            1
+                          ]
+                        ];
+                        softAcDecel = [
+                          [
+                            0.26
+                            0.26
+                          ]
+                          [
+                            0.15
+                            1
+                          ]
+                        ];
+                        md2 = [
+                          [
+                            0.4
+                            0
+                          ]
+                          [
+                            0.2
+                            1
+                          ]
+                        ];
+                      };
+                  animation = [
+                    {
+                      leaf = "border";
+                      enabled = true;
+                      speed = 1;
+                      bezier = "liner";
+                    }
+                    {
+                      leaf = "borderangle";
+                      enabled = true;
+                      speed = 30;
+                      bezier = "liner";
+                      style = "loop";
+                    }
+                    {
+                      leaf = "windows";
+                      enabled = true;
+                      speed = 6;
+                      bezier = "wind";
+                      style = "slide";
+                    }
+                    {
+                      leaf = "windowsIn";
+                      enabled = true;
+                      speed = 6;
+                      bezier = "winIn";
+                      style = "slide";
+                    }
+                    {
+                      leaf = "windowsOut";
+                      enabled = true;
+                      speed = 5;
+                      bezier = "winOut";
+                      style = "slide";
+                    }
+                    {
+                      leaf = "windowsMove";
+                      enabled = true;
+                      speed = 5;
+                      bezier = "wind";
+                      style = "slide";
+                    }
+                    {
+                      leaf = "fade";
+                      enabled = true;
+                      speed = 3;
+                      bezier = "md3_decel";
+                    }
+                    {
+                      leaf = "layersIn";
+                      enabled = true;
+                      speed = 3;
+                      bezier = "menu_decel";
+                      style = "slide";
+                    }
+                    {
+                      leaf = "layersOut";
+                      enabled = true;
+                      speed = 1.6;
+                      bezier = "menu_accel";
+                    }
+                    {
+                      leaf = "fadeLayersIn";
+                      enabled = true;
+                      speed = 2;
+                      bezier = "menu_decel";
+                    }
+                    {
+                      leaf = "fadeLayersOut";
+                      enabled = true;
+                      speed = 4.5;
+                      bezier = "menu_accel";
+                    }
+                    {
+                      leaf = "workspaces";
+                      enabled = true;
+                      speed = 7;
+                      bezier = "menu_decel";
+                      style = "slidevert";
+                    }
+                    {
+                      leaf = "workspaces";
+                      enabled = true;
+                      speed = 5;
+                      bezier = "wind";
+                      style = "slidevert";
+                    }
+                    {
+                      leaf = "specialWorkspace";
+                      enabled = true;
+                      speed = 3;
+                      bezier = "md3_decel";
+                      style = "slidefadevert 15%";
+                    }
+                    {
+                      leaf = "specialWorkspace";
+                      enabled = true;
+                      speed = 3;
+                      bezier = "md3_decel";
+                      style = "slidevert";
+                    }
                   ];
-                  layerrule = [
-                    "blur on, ignore_alpha 0, match:namespace vicinae"
-                    "no_anim on, match:namespace vicinae"
+
+                  window_rule = [
+                    {
+                      match.workspace = "5";
+                      float = true;
+                    }
+                    {
+                      match.class = ".*";
+                      suppress_event = "maximize";
+                    }
+                    {
+                      match.class = "^(com.mitchellh.ghostty)$";
+                      opacity = "0.8 0.8";
+                    }
+                  ]
+                  ++
+                    map
+                      (workspace: {
+                        match = {
+                          class = "^(com.mitchellh.ghostty)$";
+                          inherit workspace;
+                        };
+                        opacity = "1.0 1.0";
+                      })
+                      [
+                        "special:editor"
+                        "5"
+                        "6"
+                        "7"
+                      ];
+                  layer_rule = {
+                    match.namespace = "vicinae";
+                    blur = true;
+                    ignore_alpha = 0;
+                    no_anim = true;
+                  };
+
+                  on._args = [
+                    "hyprland.start"
+                    (lua ''
+                      function()
+                        for _, command in ipairs(startupCommands) do
+                          hl.exec_cmd(command)
+                        end
+                      end
+                    '')
                   ];
                   bind = [
-                    # Launcher keybind
-                    "$mainMod, space, exec, vicinae toggle"
+                    (exec "${mod} + SPACE" "vicinae toggle")
+                    # Handy's Tauri shortcut is unreliable on Wayland.
+                    (exec "CTRL + ALT + SPACE" "handy --toggle-transcription")
 
-                    # Handy uses a compositor-managed shortcut because its Tauri shortcut is unreliable on Wayland.
-                    "CTRL ALT, SPACE, exec, handy --toggle-transcription"
+                    (exec "${mod} + SHIFT + V" "dms ipc call clipboard toggle")
+                    (exec "${mod} + comma" "dms ipc call settings toggle")
+                    (exec "${mod} + SHIFT + N" "dms ipc call notepad toggle")
+                    (exec "${mod} + SHIFT + P" "dms ipc call powermenu toggle")
+                    (exec "${mod} + C" "dms ipc call control-center toggle")
 
-                    # DMS keybinds
-                    "$mainMod SHIFT, V, exec, dms ipc call clipboard toggle"
-                    "$mainMod, comma, exec, dms ipc call settings toggle"
-                    "$mainMod SHIFT, N, exec, dms ipc call notepad toggle"
-                    # "$SUPER, L, exec, dms ipc call lock lock"
-                    "$mainMod SHIFT, P, exec, dms ipc call powermenu toggle"
-                    "$mainMod, C, exec, dms ipc call control-center toggle"
-                    # ", XF86AudioRaiseVolume, exec, dms ipc call audio increment 3"
-                    # ", XF86AudioLowerVolume, exec, dms ipc call audio decrement 3"
-                    # ", XF86AudioNext, exec, dms ipc call mpris next"
-                    # ", XF86AudioPrev, exec, dms ipc call mpris previous"
-                    # ", XF86AudioPlay, exec, dms ipc call mpris playPause"
-                    # ", XF86AudioStop, exec, dms ipc call mpris playPause"
-                    # ", XF86AudioMute, exec, dms ipc call audio mute"
+                    (exec "${mod} + T" "ghostty")
+                    (bind "${mod} + Q" "hl.dsp.window.close()")
+                    (bind "${mod} + SHIFT + CTRL + Q" "hl.dsp.exit()")
+                    (bind "${mod} + V" ''hl.dsp.window.float({ action = "toggle" })'')
+                    (bind "${mod} + P" "hl.dsp.window.pseudo()")
+                    (bind "${mod} + S" ''hl.dsp.layout("togglesplit")'')
+                    (bind "${mod} + F" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
+                    (bind "${mod} + SHIFT + F" ''hl.dsp.window.fullscreen({ mode = "fullscreen" })'')
 
-                    "$mainMod, T, exec, $terminal"
-                    "$mainMod, Q, killactive,"
-                    "$mainMod SHIFT CTRL, Q, exit,"
-                    # "$mainMod, E, exec, neovide-with-avante"
-                    "$mainMod, V, togglefloating," # TODO: change this
-                    # "$mainMod, space, global, caelestia:launcher"
-                    "$mainMod, P, pseudo,"
-                    "$mainMod, S, layoutmsg, togglesplit"
+                    (bind "${mod} + E" ''hl.dsp.workspace.toggle_special("editor")'')
+                    (bind "${mod} + SHIFT + E" ''hl.dsp.window.move({ workspace = "special:editor", follow = true })'')
+                    (bind "${mod} + O" ''
+                      function()
+                        hl.config({ scrolling = { focus_fit_method = 1 - hl.get_config("scrolling.focus_fit_method") } })
+                      end
+                    '')
+                    (bind "${mod} + M" ''hl.dsp.workspace.toggle_special("btop")'')
+                    (exec "${mod} + SHIFT + M" "[workspace special:btop] ghostty --title=btop -e btop")
+                    (bind "${mod} + Z" ''hl.dsp.workspace.toggle_special("zotero")'')
+                    (exec "${mod} + SHIFT + Z" "[workspace special:zotero] zotero")
 
-                    "$mainMod, f, fullscreen,1"
-                    "$mainMod SHIFT, f, fullscreen,0"
-
-                    "$mainMod, h, exec, ${lib.getExe navigate} h ${workspaceSwitch}"
-                    "$mainMod, j, exec, ${lib.getExe navigate} j ${workspaceSwitch}"
-                    "$mainMod, k, exec, ${lib.getExe navigate} k ${workspaceSwitch}"
-                    "$mainMod, l, exec, ${lib.getExe navigate} l ${workspaceSwitch}"
-                    "$mainMod, left, focusmonitor, l"
-                    "$mainMod, up, focusmonitor, u"
-                    "$mainMod, down, focusmonitor, d"
-                    "$mainMod, right, focusmonitor, r"
-                    # "$mainMod SHIFT, h, swapwindow, l"
-                    # "$mainMod SHIFT, j, swapwindow, d"
-                    # "$mainMod SHIFT, k, swapwindow, u"
-                    # "$mainMod SHIFT, l, swapwindow, r"
-
-                    "$mainMod, 1, exec, ${workspaceSwitch} 1"
-                    "$mainMod, 2, exec, ${workspaceSwitch} 2"
-                    "$mainMod, 3, exec, ${workspaceSwitch} 3"
-                    "$mainMod, 4, exec, ${workspaceSwitch} 4"
-                    "$mainMod, 5, exec, ${workspaceSwitch} 5"
-                    "$mainMod, 6, exec, ${workspaceSwitch} 6"
-                    "$mainMod, 7, exec, ${workspaceSwitch} 7"
-                    "$mainMod, 8, exec, ${workspaceSwitch} 8"
-                    "$mainMod, 9, exec, ${workspaceSwitch} 9"
-                    "$mainMod, 0, exec, ${workspaceSwitch} 10"
-                    "$mainMod SHIFT, 1, movetoworkspace, 1"
-                    "$mainMod SHIFT, 2, movetoworkspace, 2"
-                    "$mainMod SHIFT, 3, movetoworkspace, 3"
-                    "$mainMod SHIFT, 4, movetoworkspace, 4"
-                    "$mainMod SHIFT, 5, movetoworkspace, 5"
-                    "$mainMod SHIFT, 6, movetoworkspace, 6"
-                    "$mainMod SHIFT, 7, movetoworkspace, 7"
-                    "$mainMod SHIFT, 8, movetoworkspace, 8"
-                    "$mainMod SHIFT, 9, movetoworkspace, 9"
-                    "$mainMod SHIFT, 0, movetoworkspace, 10"
-
-                    "$mainMod, E, togglespecialworkspace, editor"
-                    # "$mainMod SHIFT, E, exec, [workspace special:editor] neovide-with-avante"
-                    "$mainMod SHIFT, E, movetoworkspace, special:editor"
-                    "$mainMod, O, exec, ${pkgs.hyprland}/bin/hyprctl keyword scrolling:focus_fit_method $((1 - $(${pkgs.hyprland}/bin/hyprctl -j getoption scrolling:focus_fit_method | ${pkgs.jq}/bin/jq .int)))"
-                    "$mainMod, M, togglespecialworkspace, btop"
-                    "$mainMod SHIFT, M, exec, [workspace special:btop] ghostty --title=btop -e btop"
-                    "$mainMod, Z, togglespecialworkspace, zotero"
-                    "$mainMod SHIFT, Z, exec, [workspace special:zotero] zotero"
-
-                    "$mainMod, G, togglegroup"
-                    "$mainMod SHIFT, h, movewindoworgroup, l"
-                    "$mainMod SHIFT, j, movewindoworgroup, d"
-                    "$mainMod SHIFT, k, movewindoworgroup, u"
-                    "$mainMod SHIFT, l, movewindoworgroup, r"
-                    "$mainMod, B, changegroupactive, b"
-                    "$mainMod, N, changegroupactive, f"
-
-                    "$mainMod CTRL, M, layoutmsg, colresize +conf"
-                    "$mainMod CTRL, N, layoutmsg, colresize -conf"
-
-                    "$mainMod, mouse_down, exec, ${workspaceSwitch} e+1"
-                    "$mainMod, mouse_up, exec, ${workspaceSwitch} e-1"
-
-                    ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05+"
-                    ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_SINK@ 0.05-"
-                    ", XF86AudioNext, exec, playerctl --player=playerctld next"
-                    ", XF86AudioPrev, exec, playerctl --player=playerctld previous"
-                    ", XF86AudioPlay, exec, playerctl --player=playerctld play-pause"
-                    ", XF86AudioStop, exec, playerctl --player=playerctld play-pause"
-                    ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_SINK@ toggle"
-                  ];
-                  bindm = [
-                    "$mainMod, mouse:272, movewindow"
-                    "$mainMod, mouse:273, resizewindow"
-                  ];
+                    (bind "${mod} + G" "hl.dsp.group.toggle()")
+                    (bind "${mod} + B" "hl.dsp.group.prev()")
+                    (bind "${mod} + N" "hl.dsp.group.next()")
+                    (bind "${mod} + CTRL + M" ''hl.dsp.layout("colresize +conf")'')
+                    (bind "${mod} + CTRL + N" ''hl.dsp.layout("colresize -conf")'')
+                    (bind "${mod} + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
+                    (bind "${mod} + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
+                    {
+                      _args = [
+                        "${mod} + mouse:272"
+                        (lua "hl.dsp.window.drag()")
+                        { mouse = true; }
+                      ];
+                    }
+                    {
+                      _args = [
+                        "${mod} + mouse:273"
+                        (lua "hl.dsp.window.resize()")
+                        { mouse = true; }
+                      ];
+                    }
+                  ]
+                  ++
+                    map
+                      (
+                        key: bind "${mod} + ${key}" ''function() return navigation.navigate("${key}", workspaceOrder) end''
+                      )
+                      [
+                        "h"
+                        "j"
+                        "k"
+                        "l"
+                      ]
+                  ++
+                    lib.mapAttrsToList
+                      (key: direction: bind "${mod} + ${key}" "hl.dsp.focus({ monitor = ${builtins.toJSON direction} })")
+                      {
+                        left = "l";
+                        up = "u";
+                        down = "d";
+                        right = "r";
+                      }
+                  ++ lib.concatMap (
+                    id:
+                    let
+                      key = if id == 10 then "0" else toString id;
+                    in
+                    [
+                      (bind "${mod} + ${key}" "hl.dsp.focus({ workspace = ${toString id} })")
+                      (bind "${mod} + SHIFT + ${key}" "hl.dsp.window.move({ workspace = ${toString id}, follow = true })")
+                    ]
+                  ) (lib.range 1 10)
+                  ++
+                    lib.mapAttrsToList
+                      (
+                        key: direction:
+                        bind "${mod} + SHIFT + ${key}" "hl.dsp.window.move({ direction = ${builtins.toJSON direction}, group_aware = true })"
+                      )
+                      {
+                        h = "left";
+                        j = "down";
+                        k = "up";
+                        l = "right";
+                      }
+                  ++ lib.mapAttrsToList (key: command: exec key command) {
+                    XF86AudioRaiseVolume = "wpctl set-volume @DEFAULT_SINK@ 0.05+";
+                    XF86AudioLowerVolume = "wpctl set-volume @DEFAULT_SINK@ 0.05-";
+                    XF86AudioNext = "playerctl --player=playerctld next";
+                    XF86AudioPrev = "playerctl --player=playerctld previous";
+                    XF86AudioPlay = "playerctl --player=playerctld play-pause";
+                    XF86AudioStop = "playerctl --player=playerctld play-pause";
+                    XF86AudioMute = "wpctl set-mute @DEFAULT_SINK@ toggle";
+                  };
                 };
               };
             }

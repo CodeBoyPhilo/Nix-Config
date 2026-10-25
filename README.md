@@ -62,3 +62,26 @@ sudo nixos-rebuild switch --flake .#hostname
 ```
 
 On NixOS, `nh` can replace direct `home-manager switch` and `nixos-rebuild switch`.
+
+## Hyprland on lanix
+
+Home Manager generates Lua from declarative Nix settings, rules, startup commands,
+and bindings in `modules/aspects/features/de/hyprland.nix`. Only window-first
+navigation logic lives in `resources/hyprland/navigation.lua`; workspace order is
+passed from Nix. Lenix still uses Hyprlang.
+
+When migrating an existing Hyprlang session, select Lua backend after switching:
+
+```bash
+home-manager switch --flake '.#phil_oh@lanix'
+hyprctl reload full-reset
+```
+
+Ordinary reload does not change configuration backends. Logging out and back in
+also selects Lua; subsequent Lua edits use normal Home Manager reloads.
+
+Run navigation checks without touching live session:
+
+```bash
+Hyprland --verify-config -c resources/hyprland/test_navigation.lua
+```

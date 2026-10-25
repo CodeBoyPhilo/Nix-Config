@@ -133,7 +133,12 @@
       };
 
       wayland.windowManager.hyprland.settings.bind = [
-        "SUPER, L, exec, ${lockCommand}"
+        {
+          _args = [
+            "SUPER + L"
+            (lib.generators.mkLuaInline "hl.dsp.exec_cmd(${builtins.toJSON lockCommand})")
+          ];
+        }
       ];
 
       wayland.windowManager.mango.settings.bind = [
