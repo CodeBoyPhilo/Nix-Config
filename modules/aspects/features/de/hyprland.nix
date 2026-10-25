@@ -76,15 +76,15 @@
                   prev|next)
                     direction="$target"
                     active="$(${pkgs.hyprland}/bin/hyprctl activeworkspace -j)" || exit 1
-                    # Cycle all assigned workspaces, including empty ones, across monitors.
+                    # Step through this monitor's assigned workspaces, including empty ones, without wrapping.
                     target="$(${pkgs.hyprland}/bin/hyprctl workspacerules -j | ${pkgs.jq}/bin/jq -r \
                       --argjson active "$active" --arg direction "$direction" '
-                        [.[] | select(.enabled != false)
+                        [.[] | select(.enabled != false and .monitor == $active.monitor)
                           | .workspaceString | tonumber? | select(. > 0)] | unique as $ids
                         | if $direction == "prev" then
-                            ([$ids[] | select(. < $active.id)] | max) // ($ids | max)
+                            ([$ids[] | select(. < $active.id)] | max)
                           else
-                            ([$ids[] | select(. > $active.id)] | min) // ($ids | min)
+                            ([$ids[] | select(. > $active.id)] | min)
                           end
                         | . // empty
                       ')" || exit 1
@@ -106,6 +106,15 @@
 
                 ${pkgs.hyprland}/bin/hyprctl --batch "keyword animation workspaces, 1, 7, menu_decel, $style ; keyword animation workspaces, 1, 5, wind, $style ; dispatch workspace $target"
               '';
+              navigate = pkgs.writeShellApplication {
+                name = "hyprland-navigate";
+                runtimeInputs = [
+                  pkgs.hyprland
+                  pkgs.jq
+                  pkgs.util-linux
+                ];
+                text = builtins.readFile ../../../../resources/hyprland/navigate.sh;
+              };
             in
             {
               wayland.windowManager.hyprland = {
@@ -178,6 +187,12 @@
                     "col.inactive_border" = "rgba(00000000)";
                     layout = "dwindle";
                     allow_tearing = false;
+                    # Leave directional edges to the navigation helper, not native focus wrapping.
+                    no_focus_fallback = true;
+                  };
+                  binds = {
+                    window_direction_monitor_fallback = false;
+                    movefocus_cycles_fullscreen = false;
                   };
                   group = {
                     "col.border_active" = "rgba(d2ccffff)";
@@ -320,10 +335,10 @@
                     "$mainMod, f, fullscreen,1"
                     "$mainMod SHIFT, f, fullscreen,0"
 
-                    "$mainMod, h, movefocus, l"
-                    "$mainMod, j, exec, ${workspaceSwitch} next"
-                    "$mainMod, k, exec, ${workspaceSwitch} prev"
-                    "$mainMod, l, movefocus, r"
+                    "$mainMod, h, exec, ${lib.getExe navigate} h ${workspaceSwitch}"
+                    "$mainMod, j, exec, ${lib.getExe navigate} j ${workspaceSwitch}"
+                    "$mainMod, k, exec, ${lib.getExe navigate} k ${workspaceSwitch}"
+                    "$mainMod, l, exec, ${lib.getExe navigate} l ${workspaceSwitch}"
                     "$mainMod, left, focusmonitor, l"
                     "$mainMod, up, focusmonitor, u"
                     "$mainMod, down, focusmonitor, d"
