@@ -63,6 +63,23 @@ sudo nixos-rebuild switch --flake .#hostname
 
 On NixOS, `nh` can replace direct `home-manager switch` and `nixos-rebuild switch`.
 
+## Spotify lyrics on lanix
+
+Home Manager installs **Folia · Spotify Lyrics** on lanix only. Search **Folia**
+in Vicinae to launch it alongside Spotify desktop. Folia starts its read-only
+Spotify lyric bridge on demand; autostart is disabled.
+
+The app comes from the local flake at `~/Projects/Creations/Folia`. After changing
+that app, refresh its input and apply Home Manager from this repo:
+
+```bash
+nix flake update folia-spotify
+home-manager switch --flake '.#phil_oh@lanix'
+```
+
+Optional Spotify credentials remain in the private runtime file
+`~/.config/folia-spotify/spotify-token`, never in Nix expressions or the Nix store.
+
 ## Hyprland on lanix
 
 Home Manager generates Lua from declarative Nix settings, rules, startup commands,

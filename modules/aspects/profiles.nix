@@ -79,6 +79,7 @@
       den.aspects.julia
       den.aspects.zathura
       den.aspects.mpd
+      den.aspects.folia-spotify
       den.aspects.pi-coding-agent
       den.aspects.lock
       den.aspects.caelestia-shell
