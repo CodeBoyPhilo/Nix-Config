@@ -1793,8 +1793,8 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1793244330,
-        "narHash": "sha256-fMetwTvhCKekbFWHKyH72Y/BfqDwUaH5jk4Qo3SOne8=",
+        "lastModified": 1793586265,
+        "narHash": "sha256-Sq+ZtCvQW0nckaGzY1rTCzF4vK/w0B51BIJuFVB4wsg=",
         "path": "/home/phil_oh/Projects/Creations/Pix",
         "type": "path"
       },
