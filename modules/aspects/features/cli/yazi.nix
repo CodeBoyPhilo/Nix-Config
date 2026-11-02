@@ -266,6 +266,14 @@ in
               {
                 on = [
                   "g"
+                  "m"
+                ];
+                run = "cd sftp://a18p-mbn//Users/phil_oh/";
+                desc = "Go to A18 Pro MacBook Neo";
+              }
+              {
+                on = [
+                  "g"
                   "1"
                 ];
                 run = "cd sftp://v1/";

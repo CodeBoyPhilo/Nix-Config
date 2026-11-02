@@ -4,6 +4,12 @@ user = "pw0345"
 port = 22
 key_file = "~/.ssh/id_ed25519"
 
+[sftp.a18p-mbn]
+host = "100.66.131.93"
+user = "phil_oh"
+port = 22
+key_file = "~/.ssh/id_ed25519"
+
 [sftp.v1]
 host = "80.188.223.202"
 user = "root"
