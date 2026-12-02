@@ -69,6 +69,7 @@
 
     # Linux-only Home Manager desktop/dev layer.
     hm-linux.includes = [
+      den.aspects.input-method
       den.aspects.opencode
       den.aspects.codex
       den.aspects.codexbar
