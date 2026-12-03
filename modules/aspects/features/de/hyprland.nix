@@ -121,6 +121,7 @@
                   startupCommands._var = [
                     "hyprpaper"
                     "fcitx5"
+                    "env -u LD_LIBRARY_PATH nm-applet --indicator"
                     "wl-paste --watch cliphist store &"
                     "[workspace 1 silent] ghostty"
                     "[workspace 2 silent] zen"

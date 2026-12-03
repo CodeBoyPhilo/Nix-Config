@@ -17,7 +17,11 @@
 
       hardware.keyboard.zsa.enable = true;
 
+      networking.networkmanager.plugins = [ pkgs.networkmanager-openconnect ];
+
       environment.systemPackages = [
+        pkgs.openconnect
+        pkgs.networkmanagerapplet
         pkgs.keymapp
         # Hyprland already starts lxqt-policykit-agent in exec-once.
         pkgs.lxqt.lxqt-policykit
