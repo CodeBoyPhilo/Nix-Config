@@ -258,6 +258,14 @@ in
               {
                 on = [
                   "g"
+                  "a"
+                ];
+                run = "cd sftp://gadi-dm//g/data/tu00/pw0345/";
+                desc = "Go to Gadi /g/data";
+              }
+              {
+                on = [
+                  "g"
                   "s"
                 ];
                 run = "cd sftp://gadi-dm//scratch/tu00/pw0345/";
