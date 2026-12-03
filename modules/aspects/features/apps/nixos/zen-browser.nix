@@ -138,7 +138,7 @@
           rm -f "$target/chrome/userChrome.css"
           install -m 0644 -o ${lib.escapeShellArg username} -g users ${zenUserChromeCss} "$target/chrome/sine-mods/Nebula/userChrome.css"
 
-          if [ -f "$target/user.js" ] && cmp -s "$target/user.js" ${zenLegacyUserJs}; then
+          if [ -f "$target/user.js" ] && ${pkgs.diffutils}/bin/cmp -s "$target/user.js" ${zenLegacyUserJs}; then
             rm -f "$target/user.js"
             echo "Removed old imperative Zen user.js"
           fi
