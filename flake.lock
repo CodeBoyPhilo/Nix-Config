@@ -1091,23 +1091,6 @@
         "type": "github"
       }
     },
-    "localbg": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788266514,
-        "narHash": "sha256-zvNMQW2jdq833Ovb7ppYskED4m2h6U6pNQ5OfO4LIWA=",
-        "path": "/home/phil_oh/Projects/Creations/LocalBG",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/phil_oh/Projects/Creations/LocalBG",
-        "type": "path"
-      }
-    },
     "m3shapes": {
       "inputs": {
         "nixpkgs": [
@@ -1886,7 +1869,6 @@
         "immurok": "immurok",
         "import-tree": "import-tree_3",
         "llm-agents": "llm-agents",
-        "localbg": "localbg",
         "mango": "mango",
         "my-minimal-nixvim-config": "my-minimal-nixvim-config",
         "my-nixvim-config": "my-nixvim-config",

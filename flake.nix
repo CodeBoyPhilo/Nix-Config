@@ -133,10 +133,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
-    localbg = {
-      url = "path:/home/phil_oh/Projects/Creations/LocalBG";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     work-louder-input = {
       url = "path:/home/phil_oh/Projects/Creations/Work-Louder-Input";
       inputs.nixpkgs.follows = "nixpkgs";

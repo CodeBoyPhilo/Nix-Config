@@ -22,7 +22,6 @@
         # Hyprland already starts lxqt-policykit-agent in exec-once.
         pkgs.lxqt.lxqt-policykit
         pkgs.zip
-        inputs.localbg.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
   };
