@@ -16,8 +16,9 @@
       fg = "/home/phil_oh/Pictures/Wallpapers/nature-no-bg.png";
       stylix-colors = config.lib.stylix.colors;
       hex2rgb = inputs.nix-colors.lib.conversions.hexToRGBString;
-      # Hyprlock grace unlocks on keyboard input or pointer movement (>5 px).
-      lockCommand = "${lib.getExe pkgs.hyprlock} --grace 2147483647";
+      # Rejected concurrent hyprlock instances can hang and retain GPU resources.
+      # Preserve grace unlock on keyboard input or pointer movement (>5 px).
+      lockCommand = ''${lib.getExe' pkgs.util-linux "flock"} --nonblock --no-fork "$XDG_RUNTIME_DIR/hyprlock.lock" ${lib.getExe pkgs.hyprlock} --grace 2147483647'';
 
     in
     {
@@ -130,6 +131,12 @@
             ];
           };
         };
+      };
+
+      # Wake directly even if hypridle misses its idle-resume notification.
+      wayland.windowManager.hyprland.settings.config.misc = {
+        mouse_move_enables_dpms = true;
+        key_press_enables_dpms = true;
       };
 
       wayland.windowManager.hyprland.settings.bind = [
