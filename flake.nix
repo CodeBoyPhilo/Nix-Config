@@ -122,7 +122,7 @@
     };
     handy.url = "github:cjpais/Handy";
     pix = {
-      url = "path:/home/phil_oh/Projects/Creations/Pix";
+      url = "git+https://github.com/CodeBoyPhilo/Pix.git?ref=main";
     };
     hunk = {
       url = "github:modem-dev/hunk";

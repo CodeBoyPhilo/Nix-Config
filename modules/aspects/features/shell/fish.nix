@@ -75,6 +75,7 @@ in
                 set -gx OPENCODE_API_KEY (cat ${config.sops.secrets."api_keys/opencode".path})
                 set -gx OPENAI_API_KEY (cat ${config.sops.secrets."api_keys/openai_general".path})
                 set -gx ANTHROPIC_API_KEY (cat ${config.sops.secrets."api_keys/claude_general".path})
+                set -gx RUNPOD_API_KEY (cat ${config.sops.secrets."api_keys/runpod".path})
               ''
             else
               ""

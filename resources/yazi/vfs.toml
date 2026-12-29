@@ -11,9 +11,9 @@ port = 22
 key_file = "~/.ssh/id_ed25519"
 
 [sftp.v1]
-host = "80.188.223.202"
+host = "77.93.143.103"
 user = "root"
-port = 18189
+port = 15733
 key_file = "~/.ssh/id_ed25519"
 
 [sftp.v2]

@@ -27,6 +27,7 @@ in
             "api_keys/morph".path = "${config.home.homeDirectory}/.config/api/morph.txt";
             "api_keys/linkup".path = "${config.home.homeDirectory}/.config/api/linkup.txt";
             "api_keys/openrouter".path = "${config.home.homeDirectory}/.config/api/openrouter.txt";
+            "api_keys/runpod".path = "${config.home.homeDirectory}/.config/api/runpod.txt";
           };
         };
       }

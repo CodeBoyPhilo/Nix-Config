@@ -7,9 +7,13 @@
       pkgs,
       ...
     }:
-    if hostname == "lanix" then
+    let
+      herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    if hostname == "a18p-mbn" then
+      { home.packages = [ herdr ]; }
+    else if hostname == "lanix" then
       let
-        herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
         herdrWithCodexMicroLibraries = pkgs.symlinkJoin {
           name = "herdr-with-codex-micro-libraries";
           paths = [ herdr ];

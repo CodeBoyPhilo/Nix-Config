@@ -44,6 +44,9 @@
       lanix = lib.optionalAttrs (hostname == "lanix") {
         programs.mango.enable = true;
 
+        # Home Manager starts the keyring; NixOS unlocks it at password login.
+        services.gnome.gnome-keyring.enable = true;
+
         xdg.portal = {
           config.mango = lib.mkForce {
             default = [ "gtk" ];

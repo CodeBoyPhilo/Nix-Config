@@ -20,6 +20,8 @@
     # Standalone Home Manager features shared by Linux and Darwin homes.
     hm-common.includes = [
       den.aspects.home-base
+      den.aspects.pi-coding-agent
+      den.aspects.herdr
       den.aspects.nixvim
       den.aspects.stylix
       den.aspects.bash
@@ -74,14 +76,12 @@
       den.aspects.codex
       den.aspects.codexbar
       den.aspects.claude-code
-      den.aspects.herdr
       den.aspects.tuxedo
       den.aspects.python
       den.aspects.julia
       den.aspects.zathura
       den.aspects.mpd
       den.aspects.folia-spotify
-      den.aspects.pi-coding-agent
       den.aspects.lock
       den.aspects.caelestia-shell
       den.aspects.dms

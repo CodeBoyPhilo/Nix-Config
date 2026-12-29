@@ -20,6 +20,8 @@
       # Preserve grace unlock on keyboard input or pointer movement (>5 px).
       lockCommand = ''${lib.getExe' pkgs.util-linux "flock"} --nonblock --no-fork "$XDG_RUNTIME_DIR/hyprlock.lock" ${lib.getExe pkgs.hyprlock} --grace 2147483647'';
 
+      # Only Hyprland's dispatcher updates the DPMS flag checked on mouse and keyboard input.
+      dpms = action: state: ''if [ "$XDG_CURRENT_DESKTOP" = Hyprland ]; then hyprctl dispatch 'hl.dsp.dpms({ action = "${action}" })'; else wlopm --${state} '*'; fi'';
     in
     {
       home.packages = with pkgs; [
@@ -125,8 +127,8 @@
               }
               {
                 timeout = 5400;
-                on-timeout = "wlopm --off '*'";
-                on-resume = "wlopm --on '*'";
+                on-timeout = dpms "disable" "off";
+                on-resume = dpms "enable" "on";
               }
             ];
           };

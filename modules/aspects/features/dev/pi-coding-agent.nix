@@ -7,7 +7,7 @@
       pkgs,
       ...
     }:
-    if hostname == "lanix" then
+    if hostname == "lanix" || hostname == "a18p-mbn" then
       {
         home.packages = [
           inputs.pix.packages.${pkgs.stdenv.hostPlatform.system}.pix
