@@ -123,6 +123,8 @@
     handy.url = "github:cjpais/Handy";
     pix = {
       url = "git+https://github.com/CodeBoyPhilo/Pix.git?ref=main";
+      # Lix rejects Pix's relative path lock; Hunk pins the same platforms.
+      inputs.systems.follows = "hunk/systems";
     };
     hunk = {
       url = "github:modem-dev/hunk";
